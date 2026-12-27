@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-NI">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ shell.title }}</title>
+  <meta name="description" content="{{ shell.description }}">
+  <meta name="theme-color" content="#1a0f0a">
+  {% if shell.indexed %}
+  <link rel="canonical" href="{{ shell.url }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_NI">
+  <meta property="og:site_name" content="Nueve Capas">
+  <meta property="og:title" content="{{ shell.title }}">
+  <meta property="og:description" content="{{ shell.description }}">
+  <meta property="og:url" content="{{ shell.url }}">
+  <meta property="og:image" content="{{ shell.image }}">
+  <meta property="og:image:alt" content="Una hamburguesa abierta en nueve capas entre dos manos">
+  <meta name="twitter:card" content="summary_large_image">
+  {% else %}
+  <meta name="robots" content="noindex">
+  {% endif %}
+  <link rel="icon" href="/static/img/icono.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="/static/img/icono-180.png">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="preload" href="/static/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/petrona.woff2" as="font" type="font/woff2" crossorigin>
+  {% block preload %}{% endblock %}
+  <link rel="stylesheet" href="{{ shell.css }}">
+  <script type="module" src="{{ shell.js }}"></script>
+  {% if let Some(structured) = shell.structured %}<script type="application/ld+json">{{ structured|safe }}</script>{% endif %}
+</head>
+<body data-pagina="{{ shell.page }}">
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  {% block loader %}{% endblock %}
+  {% block world %}{% endblock %}
+  <header class="barra">
+    <a class="barra__marca" href="/" aria-label="Nueve Capas, inicio">Nueve<br>Capas</a>
+    <nav class="barra__nav" aria-label="Principal">
+      <a href="/#hamburguesas">Hamburguesas</a>
+      <a href="/#experiencias">Experiencias</a>
+      <a href="/carta">Carta</a>
+      <a href="/#ubicacion">Dónde estamos</a>
+    </nav>
+    <div class="barra__fin">
+      <button class="sonido" type="button" data-sonido aria-pressed="false" hidden><span class="sonido__ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sonido__texto">Oír la brasa</span></button>
+      <a class="barra__cuenta" href="/cuenta">Cuenta</a>
+      <a class="boton boton--barra" href="/#reservas" data-iman>Reservar mesa</a>
+      <button class="barra__menu" type="button" data-menu aria-haspopup="dialog">Menú</button>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/pie.html" %}
+  {% include "partials/menu.html" %}
+  <div class="cursor" aria-hidden="true"><span></span></div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block content %}
+<article class="hoja carta-completa">
+  <header class="hoja__cabeza">
+    <h1 data-golpe>Carta</h1>
+    <p>Precios de hoy en dólares, con impuesto incluido.{% if let Some(season) = season %} Estamos en {{ season.name|lower }}: {% if season.percent < 0 %}todo cuesta {{ season.percent.abs() }} % menos{% else %}las hamburguesas y experiencias cuestan {{ season.percent }} % más{% endif %} que de costumbre.{% endif %}</p>
+  </header>
+  <section aria-labelledby="c-hamburguesas">
+    <h2 id="c-hamburguesas">Hamburguesas</h2>
+    <ul class="carta-completa__platos">
+      {% for plate in plates %}
+      <li>
+        <a href="/hamburguesas/{{ plate.burger.slug }}">{% call m::foto(plate.burger.image, "", "(min-width: 60rem) 30vw, 90vw", loop.index > 2) %}
+        <h3>{{ plate.burger.name }}</h3></a>
+        <p>{{ plate.burger.tagline }}</p>
+        <p><span class="precio">{{ plate.today.price_cents|usd }}</span> {% if plate.today.left == 0 %}Agotada por hoy{% else %}Hoy quedan {{ plate.today.left }}{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% for section in sections %}
+  <section aria-label="{{ section.title }}">
+    <h2>{{ section.title }}</h2>
+    <ul class="carta-completa__lista">
+      {% for dish in section.dishes %}
+      <li><h3>{{ dish.name }}</h3><span class="precio">{{ dish.price_cents|usd }}</span><p>{{ dish.description }}</p></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <p class="acciones"><a class="boton" href="/#reservas" data-iman>Reservar mesa</a></p>
+</article>
+{% endblock %}

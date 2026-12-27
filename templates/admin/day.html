@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% import "admin/mesas.html" as m %}
+{% block title %}{{ date|fecha }}{% endblock %}
+{% block content %}
+<header class="panel__cabeza">
+  <h1>{% if date == today %}Hoy, {% endif %}{{ date|fecha }}</h1>
+  <nav aria-label="Cambiar de día"><a href="/admin?fecha={{ before }}">Día anterior</a> <form><label>Ir al <input type="date" name="fecha" value="{{ date }}"></label> <button>Ver</button></form> <a href="/admin?fecha={{ after }}">Día siguiente</a></nav>
+</header>
+<p class="panel__resumen"><strong>{{ totals.tables }}</strong> mesas, <strong>{{ totals.people }}</strong> personas y <strong>{{ totals.cents|usd }}</strong> apartados para este día.</p>
+{% if tables.is_empty() %}<p>No hay reservas para este día.</p>{% else %}{% call m::mesas(tables) %}{% endif %}
+<h2>Hamburguesas del día</h2>
+<ul class="existencias">
+  {% for burger in burgers %}
+  <li><span>{{ burger.name }}</span> <meter min="0" max="{{ burger.stock }}" value="{{ burger.left }}">{{ burger.left }}</meter> <span>quedan {{ burger.left }} de {{ burger.stock }}, a {{ burger.price_cents|usd }}</span></li>
+  {% endfor %}
+</ul>
+{% if !gateway %}<p class="panel__aviso">El pago en línea está apagado. Se enciende con las claves de Stripe en el archivo .env.</p>{% endif %}
+{% endblock %}

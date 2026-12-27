@@ -1,0 +1,233 @@
+/* Fondos: sin WebGL se ven como fotos; con él, son la materia de la escena. */
+.fondo { position: absolute; inset: 0; z-index: -1; overflow: clip; background: var(--costra); }
+.fondo img, .fondo video { position: sticky; top: 0; width: 100%; height: 100svh; object-fit: cover; }
+.fondo video { position: absolute; }
+.fondo::after { content: ""; position: absolute; inset: 0; background: var(--costra); opacity: 0.58; }
+.con-mundo .fondo { visibility: hidden; }
+.fija { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.capitulo { position: relative; padding: 0 var(--margen); }
+.capitulo__capa { max-width: none; font-weight: 850; font-stretch: 150%; font-size: 14vw; line-height: 0.8; letter-spacing: -0.05em; white-space: nowrap; margin-left: -0.04em; }
+
+/* Portada */
+.portada { position: relative; height: 190svh; }
+.portada__texto { position: sticky; top: 0; height: 100svh; display: grid; align-content: end; gap: 1.3rem; padding: 6rem var(--margen) clamp(4.6rem, 10vh, 7rem); }
+.portada h1 { font: inherit; letter-spacing: 0; display: grid; gap: 1.1rem; }
+.portada__nombre { display: grid; justify-items: start; padding-bottom: min(1.6vw, 3svh); }
+.portada__nombre [data-golpe] { font-weight: 880; font-stretch: 150%; font-size: min(16.4vw, 27svh); line-height: 0.78; letter-spacing: -0.055em; margin-left: -0.05em; }
+.portada__que { font: var(--titular); font-size: clamp(1.4rem, 1rem + 1.7vw, 2.8rem); font-stretch: 78%; letter-spacing: 0; }
+.portada__pie { position: absolute; inset: auto var(--margen) 0.8rem; display: flex; justify-content: space-between; align-items: center; font-size: 1rem; }
+
+/* Anatomía: la sección de las manos. */
+.anatomia { position: relative; height: 460svh; background: #111; }
+.con-mundo .anatomia { background: none; }
+.anatomia__fija { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.anatomia h2 { position: absolute; z-index: 2; left: var(--margen); top: 50%; translate: 0 -50%; max-width: 5.4em; font-size: clamp(2.4rem, 5.6vw, 6.6rem); font-weight: 800; line-height: 0.86; font-stretch: 120%; }
+.hero.manos { width: 100%; height: 100svh; }
+.manos image { will-change: transform; transform-box: fill-box; }
+.anatomia__capas { position: absolute; inset: 0; pointer-events: none; }
+.anatomia__capas li { position: absolute; left: var(--x, 0); top: var(--y, 0); translate: 0 -50%; pointer-events: auto; }
+.anatomia__capas a { display: grid; padding: 0.35rem 0 0.35rem 3.4rem; text-decoration: none; line-height: 1.15; background: linear-gradient(var(--corteza), var(--corteza)) 0 50% / 2.7rem 2px no-repeat; transition: background-size 0.5s var(--salida), padding 0.5s var(--salida); }
+.anatomia__capas a:is(:hover, :focus-visible) { background-size: 4.4rem 2px; padding-left: 5rem; }
+.anatomia__capas strong { font: 700 clamp(1.05rem, 1.5vw, 1.5rem)/1 Anybody, sans-serif; font-stretch: 100%; }
+.anatomia__capas span { font-size: 1rem; opacity: 0.86; }
+@media (max-width: 60rem) {
+  .anatomia h2 { top: 5.6rem; translate: none; font-size: 2.3rem; max-width: 4em; }
+  .hero.manos { width: 130%; max-width: none; margin-left: -34%; }
+  .anatomia__capas a { padding-left: 1.6rem; background-size: 1.2rem 2px; }
+  .anatomia__capas a:is(:hover, :focus-visible) { background-size: 1.2rem 2px; padding-left: 1.6rem; }
+  .anatomia__capas span { display: none; }
+}
+
+/* 1. Pan: la casa. Harina clara, texto oscuro. */
+.casa { color: var(--costra); padding-block: 34svh 60svh; }
+.casa .fondo { background: var(--miga); }
+.casa .fondo::after { background: var(--miga); opacity: 0.78; }
+.casa .capitulo__capa { font-size: 29vw; }
+.casa__relato { display: grid; gap: 1.4rem; width: min(100%, 40rem); margin: 8vh 0 0 auto; }
+.casa__horas { margin-top: 30vh; display: grid; gap: 34vh; }
+.casa__horas li { width: min(100%, 30rem); }
+.casa__horas li:nth-child(even) { margin-left: auto; margin-right: clamp(0rem, 12vw, 14rem); }
+.casa__horas time { display: block; font: 850 clamp(4.4rem, 13vw, 13rem)/0.8 Anybody, sans-serif; font-stretch: 100%; letter-spacing: -0.05em; }
+.casa__horas p { margin-top: 1rem; font-size: 1.15em; }
+
+/* 2. Pepinillo: experiencias en horizontal. */
+.experiencias { padding: 0; }
+.experiencias__fija { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; align-items: center; }
+.experiencias__carril { display: flex; align-items: center; gap: 12vw; padding: 0 var(--margen); will-change: transform; }
+.experiencias__inicio { flex: none; width: min(76vw, 62rem); display: grid; gap: 1.4rem; }
+.experiencias__inicio .capitulo__capa { font-size: 12vw; }
+.experiencia { flex: none; display: grid; grid-template-columns: 44vw minmax(20rem, 30vw); gap: 3.5vw; align-items: center; }
+.experiencia:nth-of-type(even) { grid-template-columns: 34vw minmax(20rem, 30vw); }
+.experiencia:nth-of-type(even) .experiencia__foto { height: 78svh; order: 2; }
+.experiencia__foto { position: relative; height: 66svh; overflow: clip; }
+.experiencia__foto img { width: 100%; height: 100%; object-fit: cover; }
+.rebanadas { position: absolute; inset: 0; display: flex; }
+.rebanadas > i { flex: 1; overflow: clip; position: relative; }
+.rebanadas > i > img { position: absolute; top: 0; width: auto; max-width: none; height: 100%; }
+.experiencia__texto { display: grid; gap: 1rem; justify-items: start; }
+.experiencia h3 { font-size: clamp(2rem, 3.6vw, 4rem); font-weight: 750; font-stretch: 76%; }
+.experiencia__frase { font-size: 1.25em; line-height: 1.3; }
+.experiencia dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 2rem; width: 100%; }
+dt { font-size: 1rem; opacity: 0.82; }
+dd { font-weight: 650; }
+@media (max-width: 60rem) {
+  .experiencias__inicio { width: 84vw; }
+  .experiencia, .experiencia:nth-of-type(even) { grid-template-columns: 82vw; gap: 1.2rem; }
+  .experiencia__foto, .experiencia:nth-of-type(even) .experiencia__foto { height: 32svh; order: 0; }
+  .experiencia__texto { gap: 0.6rem; }
+  .experiencia__texto > p:not(.experiencia__frase) { font-size: 1rem; line-height: 1.4; }
+  .experiencia__frase { font-size: 1.05em; }
+  .experiencia dl { gap: 0.4rem 1rem; }
+}
+
+/* 3. Cebolla: opiniones en aros. */
+.opiniones { height: 420svh; padding: 0; }
+.opiniones .fija { display: grid; grid-template-rows: auto auto 1fr auto; padding: 5.6rem var(--margen) 2rem; }
+.opiniones h2 { justify-self: end; margin: 1.2vw 4rem 0 0; font-size: clamp(1.7rem, 2.6vw, 3rem); }
+.opiniones .capitulo__capa { font-size: min(15vw, 26svh); }
+.opiniones__aros { position: relative; perspective: 1500px; transform-style: preserve-3d; }
+.opinion { position: absolute; left: 50%; top: 50%; width: min(80vw, 46rem); translate: -50% -50%; backface-visibility: hidden; display: grid; gap: 1.4rem; }
+.opinion p { max-width: none; font: 560 clamp(1.5rem, 1rem + 2vw, 3rem)/1.08 Anybody, sans-serif; font-stretch: 78%; text-wrap: balance; }
+.opinion__muestra { font-style: italic; opacity: 0.85; }
+.opiniones__como { justify-self: center; text-align: center; font-size: 1rem; }
+
+/* 4. Tocino: carta en lonjas. */
+.carta { padding-block: 40svh 40svh; }
+.carta .capitulo__capa { font-size: 19vw; }
+.carta__cabeza { display: grid; gap: 1.1rem; justify-items: start; max-width: 44rem; margin: 5vh 0 12vh; }
+.carta__listas { display: grid; gap: 9vh; }
+.carta__listas h3 { margin-bottom: 1rem; font-stretch: 130%; }
+.lonja { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 0.3rem 2.4rem; align-items: baseline; padding: 1.05rem 0; border-top: 1px solid #f3e3c355; }
+.lonja:last-child { border-bottom: 1px solid #f3e3c355; }
+.lonja__nombre { font: 700 clamp(1.5rem, 3.3vw, 3.5rem)/1 Anybody, sans-serif; font-stretch: 62%; transition: font-stretch 0.6s var(--aplaste), color 0.3s; }
+.lonja:hover .lonja__nombre { font-stretch: 100%; color: var(--cheddar); }
+.lonja__precio { font: 700 1.5rem/1 Anybody, sans-serif; font-stretch: 75%; }
+.lonja__foto { position: fixed; z-index: 15; left: 0; top: 0; width: min(30vw, 27rem); aspect-ratio: 3 / 2; object-fit: cover; pointer-events: none; opacity: 0; }
+@media (max-width: 60rem) {
+  .lonja { grid-template-columns: 1fr auto; }
+  .lonja__detalle { grid-column: 1 / -1; grid-row: 2; font-size: 1.05rem; }
+}
+
+/* 5. Queso: temporada. El único capítulo a pleno color. */
+.temporada { height: 230svh; padding: 0; color: var(--costra); }
+.temporada .fondo::after { background: var(--cheddar); opacity: 0.84; }
+.temporada .fija { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 27rem); align-content: center; gap: 4vh 5vw; padding: 5.5rem var(--margen) 3rem; }
+.temporada .capitulo__capa { grid-column: 1 / -1; font-size: 21vw; }
+.temporada__texto { display: grid; gap: 1.1rem; align-content: start; }
+.temporada__fechas { display: grid; gap: 0.4rem; font-size: 1.05rem; }
+.temporada__fechas strong { font: 750 1.1em/1 Anybody, sans-serif; font-stretch: 90%; }
+.cupon { position: relative; align-self: start; display: grid; gap: 0.7rem; padding: 1.7rem 1.6rem 1.5rem; text-align: left; line-height: 1.3; background: var(--costra); color: var(--miga); border-radius: 0.4rem 0.4rem 2.2rem 2.2rem; transition: border-radius 0.6s var(--aplaste), scale 0.6s var(--aplaste); }
+.cupon:hover { border-radius: 2.2rem 2.2rem 0.4rem 0.4rem; scale: 1.03 0.97; }
+.cupon__codigo { font: 880 clamp(2.7rem, 5vw, 4.8rem)/0.85 Anybody, sans-serif; font-stretch: 110%; letter-spacing: -0.04em; color: var(--cheddar); }
+.cupon__uso { font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 60rem) { .temporada .fija { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; } .cupon { padding: 1.2rem; } }
+
+/* 6. Carne: hamburguesas. */
+.hamburguesas { padding: 0; }
+.vuelta { position: relative; height: 330svh; }
+.vuelta > * { position: sticky; }
+.vuelta .capitulo__capa { top: 12svh; padding-left: var(--margen); font-size: 24vw; }
+.vuelta__cuadros { top: 0; width: 100%; height: 100svh; margin-top: -19.2vw; object-fit: contain; object-position: 62% 70%; mix-blend-mode: lighten; cursor: grab; touch-action: pan-y; }
+.vuelta__cuadros:active { cursor: grabbing; }
+.vuelta__texto { top: calc(100svh - 19rem); display: grid; gap: 0.9rem; width: min(34rem, 88vw); margin: -19rem 0 0 var(--margen); }
+.vuelta__texto h2 { font-size: clamp(1.7rem, 3vw, 3.2rem); }
+.mostrador { position: relative; height: 560svh; }
+.mostrador__platos { position: sticky; top: 0; height: 100svh; overflow: clip; touch-action: pan-y; }
+.plato { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr minmax(18rem, 30rem); align-items: center; padding: 6rem var(--margen) 5rem; opacity: 0; visibility: hidden; }
+.plato.aqui { opacity: 1; visibility: visible; }
+.plato__foto { align-self: stretch; min-height: 0; }
+.plato__foto img { width: 100%; height: 100%; object-fit: cover; }
+.con-mundo .plato__foto { visibility: hidden; }
+.plato__texto { display: grid; gap: 1.1rem; justify-items: start; grid-column: 2; }
+.plato h3 { font-size: clamp(2.6rem, 5.4vw, 6rem); font-weight: 820; line-height: 0.84; font-stretch: 74%; letter-spacing: -0.03em; }
+.plato h3 a { text-decoration: none; }
+.plato h3 a:hover { color: var(--cheddar); }
+.plato__venta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.2rem; }
+.plato__venta .precio { font-size: 2.6rem; }
+.mostrador__control { position: absolute; inset: auto 0 1.4rem; z-index: 3; display: flex; justify-content: center; align-items: center; gap: 1.6rem; pointer-events: none; }
+.mostrador__control button { pointer-events: auto; }
+.mostrador__control button { min-height: 2.75rem; padding: 0 0.4rem; font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
+.mostrador__control p { min-width: 4.5em; text-align: center; font: 650 1.05rem/1 Anybody, sans-serif; }
+@media (max-width: 60rem) {
+  .vuelta__cuadros { object-position: 50% 40%; height: 78svh; margin-top: -19vw; }
+  .vuelta .capitulo__capa { top: 14svh; }
+  .plato { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; padding: 5rem var(--margen) 5.6rem; }
+  .plato__texto { grid-column: 1; gap: 0.7rem; }
+}
+
+/* 7. Tomate: muro de fotos. */
+.galeria { height: 330svh; padding: 0; }
+.galeria .fija { display: grid; grid-template-rows: auto auto 1fr auto; padding: 5.2rem 0 1.4rem; }
+.galeria .capitulo__capa { grid-area: 1 / 1; padding-left: var(--margen); font-size: min(12vw, 21svh); }
+.galeria h2 { grid-area: 1 / 1; align-self: end; justify-self: end; margin-right: calc(var(--margen) + 3rem); max-width: 5em; text-align: right; font-size: clamp(1.7rem, 2.6vw, 3rem); }
+.muro { grid-row: 3; position: relative; perspective: 1100px; cursor: grab; touch-action: pan-y; user-select: none; }
+.muro:active { cursor: grabbing; }
+.muro__pared { position: absolute; inset: 0; transform-style: preserve-3d; }
+.muro__pared li { position: absolute; left: 50%; top: 50%; backface-visibility: hidden; }
+.muro__pared button { display: block; width: 100%; height: 100%; cursor: inherit; transition: scale 0.6s var(--salida); }
+.muro__pared :is(img, video, canvas) { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.muro__pared button:is(:hover, :focus-visible) { scale: 1.06; }
+.galeria .pista { grid-row: 4; justify-self: center; font-size: 1rem; padding: 0.8rem var(--margen) 0; text-align: center; }
+.visor { width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; margin: 0; padding: 1rem; background: #120905f5; color: var(--miga); }
+.visor[open] { display: grid; grid-template-rows: auto 1fr; animation: caer 0.5s var(--salida); }
+.visor button { display: block; margin-left: auto; min-height: 2.75rem; padding: 0 1rem; font-weight: 650; }
+.visor figure { display: grid; grid-template-rows: 1fr auto; min-height: 0; gap: 0.8rem; }
+.visor figure > div { min-height: 0; }
+.visor :is(img, video) { width: 100%; height: 100%; object-fit: contain; }
+.visor figcaption { text-align: center; }
+
+@media (max-width: 60rem) {
+  .galeria .fija { grid-template-rows: auto auto 1fr auto; }
+  .galeria .capitulo__capa { font-size: 19vw; }
+  .galeria h2 { grid-area: 2 / 1; justify-self: start; margin: 0.8rem var(--margen) 0; text-align: left; max-width: none; }
+  .opiniones h2 { justify-self: start; margin: 0.8rem 0 0; }
+}
+
+/* 8. Lechuga: ubicación. */
+.ubicacion { padding-block: 42svh 42svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 5vh 5vw; align-items: start; }
+.ubicacion .capitulo__capa { grid-column: 1 / -1; font-size: 15.4vw; }
+.ubicacion__texto { display: grid; gap: 1.2rem; justify-items: start; }
+.ubicacion address { font-size: 1.3em; }
+.ubicacion dl { display: grid; gap: 0.35rem; width: min(100%, 24rem); }
+.ubicacion dl div { display: flex; justify-content: space-between; }
+.mapa { position: relative; z-index: 0; height: min(78svh, 46rem); background: #24351a; clip-path: circle(0% at 60% 50%); }
+.mapa.abierto { clip-path: circle(110% at 60% 50%); transition: clip-path 1.6s var(--salida); }
+.mapa .leaflet-tile-pane { filter: invert(0.9) sepia(0.7) hue-rotate(45deg) saturate(1.5) brightness(0.95) contrast(0.92); }
+.mapa__pan { width: 7rem !important; height: auto !important; margin: -2.6rem 0 0 -3.5rem !important; filter: drop-shadow(0 0.7rem 0.6rem #000b); }
+.mapa .leaflet-control-attribution { background: #1a0f0ae6; color: var(--miga); font: 0.85rem/1.4 Petrona, serif; padding: 0.15rem 0.6rem; }
+.mapa .leaflet-control-attribution a { color: inherit; text-decoration: underline; }
+.mapa .leaflet-bar a { width: 2.75rem; height: 2.75rem; line-height: 2.65rem; background: var(--costra); color: var(--miga); border: 0; }
+@media (max-width: 60rem) { .ubicacion { grid-template-columns: minmax(0, 1fr); } .mapa { height: 70svh; } }
+
+/* 9. Pan de abajo: reservas. */
+.reservas { padding: 0; }
+.reservas .fija { height: 100svh; padding: 0 var(--margen); display: grid; align-content: space-between; padding-block: 5.6rem 3rem; }
+.reservas > .armado { height: 300svh; }
+.reservas .capitulo__capa { font-size: 16.4vw; }
+.reservas h2 { justify-self: end; text-align: right; max-width: 6em; }
+.preguntas { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 2rem 5vw; padding: 14vh var(--margen); }
+.preguntas details { border-top: 1px solid #f3e3c355; }
+.preguntas details:last-child { border-bottom: 1px solid #f3e3c355; }
+.preguntas summary { padding: 1.1rem 0; font: 620 clamp(1.15rem, 1rem + 0.7vw, 1.7rem)/1.15 Anybody, sans-serif; font-stretch: 78%; cursor: pointer; list-style: none; transition: font-stretch 0.5s var(--aplaste), color 0.3s; }
+.preguntas summary::-webkit-details-marker { display: none; }
+.preguntas summary:hover, .preguntas [open] summary { font-stretch: 100%; color: var(--cheddar); }
+.preguntas details p { padding-bottom: 1.4rem; }
+@media (max-width: 60rem) { .preguntas { grid-template-columns: 1fr; } }
+
+/* Sin movimiento: todo a la vista, en su lugar. */
+@media (min-width: 60.01rem) { .temporada .fija { padding-right: max(var(--margen), 7.5rem); } }
+.quieto :is(.portada, .anatomia, .opiniones, .temporada, .galeria, .vuelta, .mostrador, .reservas > .armado) { height: auto; }
+.quieto :is(.fija, .anatomia__fija, .experiencias__fija, .portada__texto, .vuelta > *, .mostrador__platos) { position: relative; top: auto; height: auto; min-height: 60svh; margin-top: 0; }
+.quieto .portada { height: 100svh; }
+.quieto .portada__texto { height: 100svh; }
+.quieto .manos { height: 100svh; }
+.quieto .anatomia__capas { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; padding: 2rem var(--margen) 4rem; }
+.quieto .anatomia__capas li { position: static; translate: none; opacity: 1; }
+.quieto .experiencias__carril { display: grid; gap: 4rem; padding-block: 6rem; }
+.quieto :is(.opinion, .plato) { position: static; translate: none; opacity: 1; visibility: visible; padding-block: 1.4rem; }
+.quieto .mostrador__control { display: none; }
+.quieto .muro { perspective: none; overflow-x: auto; }
+.quieto .muro__pared { position: static; display: flex; gap: 1rem; height: 60svh; padding: 0 var(--margen); }
+.quieto .muro__pared li { position: static; flex: none; height: 100%; }
+.quieto .muro__pared :is(img, video) { width: auto; }
+.quieto .mapa { clip-path: none; }

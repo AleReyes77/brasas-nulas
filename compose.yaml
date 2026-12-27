@@ -1,0 +1,48 @@
+# Sitio completo: Nginx delante, el servidor de Rust y Redis.
+#   ADMIN_PASSWORD=… BASE_URL=https://tu-dominio docker compose up --build -d
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      BASE_URL: ${BASE_URL:?Falta BASE_URL, la dirección pública del sitio}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-casa@nuevecapas.example}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Falta ADMIN_PASSWORD, de 16 caracteres o más}
+      REDIS_URL: redis://redis:6379
+      TRUST_PROXY: "true"
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-Nueve Capas <reservas@nuevecapas.example>}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-hola@nuevecapas.example}
+      CONTACT_PHONE: ${CONTACT_PHONE:-}
+    volumes:
+      - datos:/app/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      redis: { condition: service_healthy }
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    # Solo guarda caché: nada que perder si se reinicia.
+    command: redis-server --save "" --appendonly no --maxmemory 64mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      retries: 10
+
+  nginx:
+    image: nginx:1-alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - ./nginx/nueve-capas.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [app]
+
+volumes:
+  datos:

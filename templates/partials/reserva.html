@@ -1,0 +1,91 @@
+<form class="reserva" data-reserva novalidate>
+  <div class="reserva__pasos">
+    <fieldset class="paso" data-paso="experience">
+      <legend>¿Cómo quieres venir?</legend>
+      <div class="opciones opciones--foto">
+        {% for experience in experiences %}
+        <label class="opcion">
+          <input type="radio" name="experience" value="{{ experience.slug }}" data-min="{{ experience.min_party }}" data-max="{{ experience.max_party }}" data-zonas="{% for zone in zones %}{% if experience.happens_in(zone) %}{{ zone.slug }} {% endif %}{% endfor %}"{% if loop.first %} checked{% endif %}>
+          <img src="/static/img/{{ experience.image }}-800.webp" alt="" loading="lazy" decoding="async">
+          <span><strong>{{ experience.name }}</strong> {% if experience.price_cents == 0 %}sin costo{% else %}{{ experience.price_cents|usd }} por persona{% endif %}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <fieldset class="paso" data-paso="party">
+      <legend>¿Cuántas personas?</legend>
+      <div class="contador" data-contador>
+        <button type="button" data-menos aria-label="Una persona menos">−</button>
+        <input type="number" name="party" value="2" min="1" max="8" inputmode="numeric" aria-label="Personas">
+        <button type="button" data-mas aria-label="Una persona más">+</button>
+      </div>
+    </fieldset>
+    <fieldset class="paso" data-paso="date">
+      <legend>¿Qué día?</legend>
+      <div class="calendario" data-calendario aria-live="polite"><p>Buscando días con lugar</p></div>
+      <p class="paso__error" data-error="date"></p>
+    </fieldset>
+    <fieldset class="paso" data-paso="time" disabled>
+      <legend>¿A qué hora?</legend>
+      <div class="opciones" data-horas aria-live="polite"><p>Primero elige un día.</p></div>
+      <p class="paso__error" data-error="time"></p>
+    </fieldset>
+    <fieldset class="paso" data-paso="zone" disabled>
+      <legend>¿En qué parte de la casa?</legend>
+      <div class="opciones" data-zonas>
+        {% for zone in zones %}
+        <label class="opcion opcion--zona"><input type="radio" name="zone" value="{{ zone.slug }}"><span><strong>{{ zone.name }}</strong> {{ zone.description }}</span><em data-libres></em></label>
+        {% endfor %}
+      </div>
+      <p class="paso__error" data-error="zone"></p>
+    </fieldset>
+    <fieldset class="paso" data-paso="items">
+      <legend>¿Apartamos alguna hamburguesa?</legend>
+      <p class="paso__ayuda">Es opcional. Las que apartes te esperan aunque se acaben.</p>
+      <ul class="apartar">
+        {% for plate in plates %}
+        <li data-hamburguesa="{{ plate.burger.slug }}">
+          <img src="/static/img/{{ plate.burger.image }}-800.webp" alt="" loading="lazy" decoding="async">
+          <span><strong>{{ plate.burger.name }}</strong> <span data-precio>{{ plate.today.price_cents|usd }}</span>, <span data-quedan>quedan {{ plate.today.left }}</span></span>
+          <div class="contador" data-contador>
+            <button type="button" data-menos aria-label="Una {{ plate.burger.name }} menos">−</button>
+            <input type="number" value="0" min="0" max="16" inputmode="numeric" aria-label="{{ plate.burger.name }}" data-cantidad>
+            <button type="button" data-mas aria-label="Una {{ plate.burger.name }} más">+</button>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="paso__error" data-error="items"></p>
+    </fieldset>
+    <fieldset class="paso" data-paso="contact">
+      <legend>¿A nombre de quién?</legend>
+      <div class="campos">
+        <label>Nombre <input name="name" autocomplete="name" maxlength="80" required value="{% if let Some(user) = user %}{{ user.name }}{% endif %}"><span class="paso__error" data-error="name"></span></label>
+        <label>Correo <input name="email" type="email" autocomplete="email" maxlength="120" required value="{% if let Some(user) = user %}{{ user.email }}{% endif %}"><span class="paso__error" data-error="email"></span></label>
+        <label>Teléfono <input name="phone" type="tel" autocomplete="tel" maxlength="30" required value="{% if let Some(user) = user %}{{ user.phone }}{% endif %}"><span class="paso__error" data-error="phone"></span></label>
+        <label>Cupón, si tienes <input name="coupon" autocomplete="off" maxlength="24"><span class="paso__error" data-error="coupon"></span></label>
+        <label class="campos__ancho">Alergias o algo que debamos saber <textarea name="notes" rows="2" maxlength="300"></textarea><span class="paso__error" data-error="notes"></span></label>
+        <label class="trampa" aria-hidden="true">No llenar <input name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      {% if user.is_none() %}<p class="paso__ayuda">Con una <a href="/cuenta">cuenta</a> estos datos se llenan solos y ves todas tus reservas.</p>{% endif %}
+    </fieldset>
+  </div>
+  <aside class="comanda" aria-label="Resumen de tu reserva">
+    <h3>Tu comanda</h3>
+    <dl data-resumen></dl>
+    <ul class="comanda__lineas" data-lineas></ul>
+    <p class="comanda__total"><span>Total</span> <strong data-total aria-live="polite">$0</strong></p>
+    {% if pays_online %}
+    <div class="comanda__pago" data-pago hidden>
+      <label><input type="radio" name="payment" value="en_casa" checked> Pago en la casa</label>
+      <label><input type="radio" name="payment" value="en_linea"> Pago ahora con tarjeta</label>
+    </div>
+    {% endif %}
+    <label class="acepto"><input type="checkbox" name="accept" required> <span>Acepto que guarden mis datos para esta reserva, como dice la <a href="/privacidad">página de privacidad</a>.</span></label>
+    <p class="paso__error" data-error="accept"></p>
+    <p class="paso__error" data-error-general role="alert"></p>
+    <button class="boton boton--ancho" data-enviar>Reservar mesa</button>
+    <p class="comanda__nota">Cancelar es gratis hasta 24 horas antes.</p>
+  </aside>
+  <noscript><p>Para reservar desde aquí hace falta JavaScript. También puedes escribir a {{ shell.contact.email }}.</p></noscript>
+</form>

@@ -1,0 +1,59 @@
+/* Páginas interiores: carta, ficha, cuenta, reserva y textos. */
+.hoja { padding: clamp(7rem, 18vh, 11rem) var(--margen) 8rem; display: grid; gap: clamp(2.4rem, 7vh, 5rem); }
+.hoja h1 { font-weight: 850; font-stretch: 130%; font-size: clamp(2.7rem, 9.4vw, 10rem); line-height: 0.84; letter-spacing: -0.045em; margin-left: -0.04em; }
+.hoja h2 { margin-bottom: 1.6rem; }
+.hoja__cabeza { display: grid; gap: 1.4rem; justify-items: start; }
+.texto { max-width: 62rem; gap: 1rem; }
+.texto h1 { margin-bottom: 2rem; font-size: clamp(2.4rem, 8vw, 7rem); }
+.texto h2 { margin: 1.6rem 0 0; font-size: 1.7rem; }
+
+.carta-completa__platos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 3.4rem 2.4rem; }
+.carta-completa__platos a { display: grid; gap: 1rem; text-decoration: none; overflow: clip; }
+.carta-completa__platos img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; transition: scale 0.9s var(--salida); }
+.carta-completa__platos a:hover img { scale: 1.05; }
+.carta-completa__platos h3 { font-stretch: 78%; font-weight: 750; font-size: 2rem; }
+.carta-completa__platos p { margin-top: 0.5rem; }
+.carta-completa__lista { display: grid; gap: 0; }
+.carta-completa__lista li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 2rem; padding: 1.1rem 0; border-top: 1px solid #f3e3c344; }
+.carta-completa__lista p { grid-column: 1; }
+
+.migas { display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 1rem; }
+.ficha { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; }
+.ficha > :is(.migas, .ficha__otras) { grid-column: 1 / -1; }
+.ficha__foto { position: relative; align-self: stretch; min-height: 60svh; }
+.ficha__foto img { width: 100%; height: 100%; max-height: 82svh; object-fit: cover; }
+.ficha__foto canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.ficha__foto.con-relieve img { opacity: 0; }
+.ficha__texto { display: grid; gap: 1.2rem; }
+.ficha h1 { font-size: clamp(2.7rem, 6.4vw, 7rem); font-stretch: 78%; }
+.ficha__frase { font-size: 1.35em; line-height: 1.25; }
+.ficha__capas { grid-column: 1 / -1; display: grid; gap: 1rem; }
+.ficha__capas ol { display: grid; }
+.ficha__capas li { padding: 0.45rem 0; font: 750 clamp(1.4rem, 3.6vw, 3.6rem)/1 Anybody, sans-serif; font-stretch: 60%; border-top: 1px solid #f3e3c344; transition: font-stretch 0.6s var(--aplaste), color 0.3s; }
+.ficha__capas li:hover { font-stretch: 120%; color: var(--cheddar); }
+.ficha__otras ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.4rem; }
+.ficha__otras a { display: grid; gap: 0.6rem; text-decoration: none; font: 700 1.2rem/1.1 Anybody, sans-serif; font-stretch: 80%; }
+.ficha__otras img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 60rem) { .ficha { grid-template-columns: 1fr; } }
+
+.mesas { display: grid; }
+.mesas a { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 0.4rem 2rem; align-items: baseline; padding: 1.1rem 0; border-top: 1px solid #f3e3c344; text-decoration: none; }
+.mesas strong { font: 700 1.35rem/1.1 Anybody, sans-serif; font-stretch: 80%; }
+.mesas a:hover strong { color: var(--cheddar); }
+@media (max-width: 40rem) { .mesas a { grid-template-columns: 1fr; } }
+.cuenta__formularios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 4rem clamp(2rem, 6vw, 6rem); }
+.cuenta__formularios form, .opinar { display: grid; gap: 1.2rem; align-content: start; justify-items: start; }
+.cuenta__formularios form > label, .opinar > label { width: 100%; }
+.cuenta h2 { margin: 0; font-size: 1.9rem; }
+.mesa { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); align-items: start; }
+.mesa .hoja__cabeza { grid-column: 1 / -1; }
+.mesa h1 { font-size: clamp(2.6rem, 7.4vw, 8rem); }
+.comanda--mesa { position: relative; top: 0; }
+.comanda__codigo strong { font: 800 1.6rem/1 Anybody, sans-serif; letter-spacing: 0.06em; }
+.mesa__acciones { display: grid; gap: 1.6rem; justify-items: start; }
+.cancelar summary { padding: 0.6rem 0; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.cancelar p { margin: 0.6rem 0 1rem; }
+.opinar fieldset { display: flex; gap: 1.2rem; }
+.opinar fieldset legend { float: left; margin-right: 1rem; font-weight: 600; }
+.opinar fieldset label { display: flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; }
+@media (max-width: 60rem) { .mesa { grid-template-columns: 1fr; } }

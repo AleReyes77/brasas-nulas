@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es-NI">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% if status == 404 %}No encontramos esta página{% else %}No se pudo completar{% endif %} | Nueve Capas</title>
+  <link rel="icon" href="/static/img/icono.webp" type="image/webp">
+  <link rel="stylesheet" href="/static/error.css">
+</head>
+<body>
+  <main>
+    <img src="/static/capas/base-media.webp" alt="" width="800" height="320">
+    <h1>{% if status == 404 %}Aquí solo quedó el pan{% else %}Algo se quemó{% endif %}</h1>
+    <p>{{ message }}</p>
+    <p><a href="/">Volver al inicio</a> <a href="/carta">Ver la carta</a></p>
+  </main>
+</body>
+</html>

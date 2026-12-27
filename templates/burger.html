@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{% block preload %}<link rel="preload" as="image" href="/static/img/{{ plate.burger.image }}-1600.webp" imagesrcset="/static/img/{{ plate.burger.image }}-800.webp 800w, /static/img/{{ plate.burger.image }}-1600.webp 1600w" imagesizes="(min-width: 60rem) 60vw, 100vw">{% endblock %}
+{% block content %}
+<article class="hoja ficha">
+  <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <a href="/carta">Carta</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ plate.burger.name }}</span></nav>
+  <div class="ficha__foto" data-relieve="{{ plate.burger.image }}">{% call m::foto(plate.burger.image, plate.burger.name, "(min-width: 60rem) 60vw, 100vw", false) %}</div>
+  <div class="ficha__texto">
+    <h1 data-golpe>{{ plate.burger.name }}</h1>
+    <p class="ficha__frase">{{ plate.burger.tagline }}</p>
+    <p>{{ plate.burger.description }}</p>
+    <p class="plato__venta"><span class="precio">{{ plate.today.price_cents|usd }}</span>{% if plate.today.price_cents != plate.today.base_cents %} <span>Fuera de temporada, {{ plate.today.base_cents|usd }}</span>{% endif %} <span class="quedan">{% if plate.today.left == 0 %}Agotada por hoy{% else %}Hoy quedan {{ plate.today.left }} de {{ plate.today.stock }}{% endif %}</span></p>
+    <p class="acciones"><a class="boton" href="/?apartar={{ plate.burger.slug }}#reservas" data-iman>Apartar una</a></p>
+  </div>
+  <section class="ficha__capas" aria-labelledby="capas-titulo">
+    <h2 id="capas-titulo">De arriba abajo</h2>
+    <ol>{% for layer in plate.burger.layer_list() %}<li>{{ layer }}</li>{% endfor %}</ol>
+    {% if !plate.burger.allergens.is_empty() %}<p>Contiene: {{ plate.burger.allergens|lower }}.</p>{% endif %}
+  </section>
+  <nav class="ficha__otras" aria-label="Otras hamburguesas">
+    <h2>Las otras</h2>
+    <ul>{% for other in others %}<li><a href="/hamburguesas/{{ other.burger.slug }}"><img src="/static/img/{{ other.burger.image }}-800.webp" alt="" loading="lazy" decoding="async"><span>{{ other.burger.name }}</span></a></li>{% endfor %}</ul>
+  </nav>
+</article>
+{% endblock %}

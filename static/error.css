@@ -1,0 +1,8 @@
+@font-face { font-family: Anybody; src: url("/static/fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; }
+@font-face { font-family: Petrona; src: url("/static/fonts/petrona.woff2") format("woff2"); font-weight: 100 900; }
+body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 2rem; box-sizing: border-box; background: #1a0f0a; color: #f3e3c3; font: 400 1.2rem/1.5 Petrona, Georgia, serif; }
+main { display: grid; gap: 1.2rem; justify-items: start; }
+img { width: min(20rem, 70vw); height: auto; }
+h1 { margin: 0; max-width: 9em; font: 850 clamp(2.4rem, 8vw, 6.5rem)/0.86 Anybody, "Arial Black", sans-serif; font-stretch: 120%; letter-spacing: -0.04em; }
+p { margin: 0; max-width: 34em; }
+a { display: inline-block; padding: 0.5rem 1.4rem 0.5rem 0; color: #f2a516; }

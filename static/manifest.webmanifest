@@ -1,0 +1,14 @@
+{
+  "name": "Nueve Capas",
+  "short_name": "Nueve Capas",
+  "description": "Hamburguesas a la brasa en Managua. Carta, precios de hoy y reservas.",
+  "lang": "es-NI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a0f0a",
+  "theme_color": "#1a0f0a",
+  "icons": [
+    { "src": "/static/img/icono.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any maskable" },
+    { "src": "/static/img/icono-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

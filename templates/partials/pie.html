@@ -1,0 +1,25 @@
+<footer class="pie">
+  <p class="pie__marca" aria-hidden="true" data-golpe>Nueve Capas</p>
+  <div class="pie__datos">
+    <div>
+      <h2>Visítanos</h2>
+      <p>Carretera a Masaya<br>Managua, Nicaragua</p>
+      <p>{{ shell.today }}</p>
+    </div>
+    <div>
+      <h2>Horario</h2>
+      <p>Martes a jueves, 12:00 a 22:00<br>Viernes y sábado, 12:00 a 24:00<br>Domingo, 12:00 a 21:00</p>
+    </div>
+    <div>
+      <h2>Escríbenos</h2>
+      <p><a href="mailto:{{ shell.contact.email }}">{{ shell.contact.email }}</a>{% if !shell.contact.phone.is_empty() %}<br><a href="tel:{{ shell.contact.phone.replace(' ', "") }}">{{ shell.contact.phone }}</a>{% endif %}</p>
+      {% let socials = shell.socials() %}
+      {% if !socials.is_empty() %}<p>{% for (name, url) in socials %}<a href="{{ url }}" rel="noopener">{{ name }}</a>{% if !loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    </div>
+    <nav aria-label="Pie de página">
+      <h2>El sitio</h2>
+      <p><a href="/carta">Carta y precios</a><br><a href="/#reservas">Reservar mesa</a><br><a href="/cuenta">Tu cuenta</a><br><a href="/privacidad">Privacidad</a></p>
+    </nav>
+  </div>
+  <p class="pie__nota">Nueve Capas es un restaurante ficticio, creado como demostración. La dirección, los precios y los horarios son inventados. Las fotos y videos son reales y sus autores están en los créditos del proyecto.</p>
+</footer>

@@ -1,0 +1,71 @@
+@font-face { font-family: Anybody; src: url("/static/fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: Petrona; src: url("/static/fonts/petrona.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Petrona; src: url("/static/fonts/petrona-italica.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+:root {
+  /* Cada color sale de un ingrediente. */
+  --costra: #1a0f0a;
+  --miga: #f3e3c3;
+  --corteza: #d8913a;
+  --cheddar: #f2a516;
+  --cebolla: #7a1f4f;
+  --lechuga: #4e7a1c;
+  --tomate: #c8321a;
+  --tinta: var(--miga);
+  --papel: var(--costra);
+  --margen: clamp(1.15rem, 5vw, 6rem);
+  --titular: 500 clamp(2.1rem, 1.1rem + 3.6vw, 5.2rem)/0.98 Anybody, "Arial Narrow", sans-serif;
+  --salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --aplaste: cubic-bezier(0.3, 1.7, 0.5, 1);
+  color-scheme: dark;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--costra); -webkit-text-size-adjust: 100%; scrollbar-color: var(--corteza) var(--costra); }
+html.lenis { scroll-behavior: auto; }
+body { margin: 0; color: var(--tinta); background: var(--papel); font: 400 clamp(1.08rem, 1rem + 0.35vw, 1.35rem)/1.5 Petrona, Georgia, serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1, h2, h3 { font: var(--titular); font-stretch: 88%; letter-spacing: -0.015em; text-wrap: balance; }
+h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 2.2rem); }
+p { max-width: 34em; text-wrap: pretty; }
+img, video, canvas, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration-thickness: 0.06em; text-underline-offset: 0.18em; }
+cite { font-style: normal; }
+address { font-style: normal; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--cheddar); outline-offset: 4px; }
+main:focus { outline: 0; }
+::selection { background: var(--cheddar); color: var(--costra); }
+
+.saltar { position: fixed; z-index: 90; top: 0; left: 1rem; padding: 0.7rem 1.1rem; background: var(--cheddar); color: var(--costra); transform: translateY(-110%); }
+.saltar:focus { transform: none; }
+
+/* El botón se aplasta como la carne contra el hierro. */
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: 0.55rem 1.7rem; background: var(--cheddar); color: var(--costra); font: 650 1.02rem/1.1 Anybody, sans-serif; font-stretch: 78%; text-decoration: none; border-radius: 0.9rem 0.9rem 1.5rem 1.5rem; transition: font-stretch 0.45s var(--aplaste), border-radius 0.45s var(--aplaste), background 0.3s, scale 0.45s var(--aplaste); }
+.boton:hover { font-stretch: 112%; border-radius: 1.6rem; scale: 1.03 0.94; background: #ffb933; }
+.boton:active { font-stretch: 140%; scale: 1.06 0.8; }
+.boton[disabled] { background: #6b5a45; cursor: default; font-stretch: 78%; scale: 1; }
+.boton--ancho { width: 100%; }
+.boton--grave { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.boton--grave:hover { background: var(--tomate); color: #fff; }
+.enlace { display: inline-block; padding: 0.6rem 0; color: inherit; font-weight: 600; text-decoration: underline; }
+.enlace:hover { color: var(--cheddar); }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.8rem; }
+.precio { font: 700 1.5em/1 Anybody, sans-serif; font-stretch: 75%; }
+.pista { font-style: italic; opacity: 0.85; }
+
+/* Titulares que se abren letra por letra. */
+[data-golpe] { font-family: Anybody, "Arial Black", sans-serif; }
+.golpe__palabra { display: inline-block; white-space: nowrap; }
+.golpe__letra { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
+.corte { display: inline-block; overflow: clip; overflow-clip-margin: 0.18em; vertical-align: top; }
+.corte > span { display: inline-block; transform-origin: 0 100%; }
+
+.quieto *, .quieto ::before, .quieto ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+
+
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

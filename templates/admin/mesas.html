@@ -1,0 +1,25 @@
+{% macro mesas(tables) %}
+<div class="tabla"><table>
+  <thead><tr><th scope="col">Hora</th><th scope="col">Quién</th><th scope="col">Mesa</th><th scope="col">Apartado</th><th scope="col">Total</th><th scope="col">Estado</th><th scope="col">Cambiar</th></tr></thead>
+  <tbody>
+    {% for table in tables %}{% let r = &table.reservation %}
+    <tr data-estado="{{ r.status }}">
+      <td><strong>{{ r.start|hora }}</strong><br>{{ r.date|fecha }}</td>
+      <td>{{ r.name }}<br>{% if !r.phone.is_empty() %}<a href="tel:{{ r.phone.replace(' ', "") }}">{{ r.phone }}</a><br>{% endif %}{% if !r.email.is_empty() %}<a href="mailto:{{ r.email }}">{{ r.email }}</a>{% endif %}</td>
+      <td>{{ r.party }} en {{ r.zone }}<br>{{ r.experience }}{% if !r.notes.is_empty() %}<br><em>{{ r.notes }}</em>{% endif %}</td>
+      <td>{% for item in table.items %}{{ item.quantity }} × {{ item.name }}<br>{% endfor %}</td>
+      <td>{{ r.total_cents|usd }}<br>{{ r.payment|estado }}</td>
+      <td><a href="/reserva/{{ r.code }}">{{ r.code }}</a><br>{% if r.has_expired() %}Se venció el pago{% else %}{{ r.status|estado }}{% endif %}</td>
+      <td>
+        <form method="post" action="/admin/reservas/{{ r.code }}/estado" class="estados">
+          {% if r.status == "confirmada" %}<button name="status" value="sentada">Ya llegó</button><button name="status" value="no_vino">No vino</button>{% endif %}
+          {% if r.status == "sentada" %}<button name="status" value="completada">Terminó</button>{% endif %}
+          {% if r.status == "sentada" || r.status == "no_vino" %}<button name="status" value="confirmada">Corregir</button>{% endif %}
+          {% if r.can_be_cancelled() %}<button name="status" value="cancelada" data-confirmar="¿Cancelar la mesa de {{ r.name }}?{% if r.payment == "pagado" %} Se le devuelve el pago.{% endif %}">Cancelar</button>{% endif %}
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table></div>
+{% endmacro %}

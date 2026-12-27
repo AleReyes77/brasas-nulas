@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="hoja texto">
+  <h1 data-golpe>Privacidad</h1>
+  <p>Aquí decimos qué datos guardamos, para qué y cómo se borran. Nueve Capas es un proyecto de demostración: no escribas datos que no quieras dejar.</p>
+  <h2>Qué guardamos</h2>
+  <p>Al reservar: tu nombre, correo, teléfono, la fecha, lo que apartaste y las notas que escribas. Si abres una cuenta, también tu clave, cifrada de forma que nadie puede leerla.</p>
+  <h2>Para qué</h2>
+  <p>Para tener tu mesa lista, avisarte si algo cambia y llevar la cuenta de cuántas hamburguesas quedan. No vendemos ni compartimos tus datos.</p>
+  <h2>Pagos</h2>
+  <p>Si pagas en línea, el cobro ocurre en la página de Stripe. Nosotros solo recibimos si el pago se completó; nunca vemos tu tarjeta.</p>
+  <h2>Galletas</h2>
+  <p>Usamos una sola y solo si entras con tu cuenta: sirve para recordar que eres tú. No hay publicidad ni seguimiento, y por eso no verás un aviso de cookies.</p>
+  <h2>El mapa</h2>
+  <p>Los dibujos del mapa vienen de OpenStreetMap. Cuando llegas a esa parte de la página, tu navegador se los pide directamente.</p>
+  <h2>Cómo borrar tus datos</h2>
+  <p>Desde <a href="/cuenta">tu cuenta</a> puedes borrarla por completo. Si reservaste sin cuenta, escribe a <a href="mailto:{{ shell.contact.email }}">{{ shell.contact.email }}</a> y borramos los datos de tus reservas pasadas.</p>
+</article>
+{% endblock %}

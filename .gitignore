@@ -1,0 +1,12 @@
+/target
+/node_modules
+/dist
+/vista
+/data
+/subidas
+.env
+*.db
+*.db-*
+*.pdf
+*.log
+.DS_Store

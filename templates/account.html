@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="hoja cuenta">
+  {% if let Some(user) = user %}
+  <header class="hoja__cabeza">
+    <h1 data-golpe>Hola, {{ user.name.split(' ').next().unwrap_or("") }}</h1>
+    <button type="button" class="enlace" data-salir>Cerrar sesión</button>
+  </header>
+  <section aria-labelledby="r-titulo">
+    <h2 id="r-titulo">Tus reservas</h2>
+    {% if reservations.is_empty() %}
+    <p>Todavía no tienes reservas con esta cuenta.</p>
+    <p class="acciones"><a class="boton" href="/#reservas">Reservar mesa</a></p>
+    {% else %}
+    <ul class="mesas">
+      {% for reservation in reservations %}
+      <li><a href="/reserva/{{ reservation.code }}"><strong>{{ reservation.date|fecha }}, {{ reservation.start|hora }}</strong> <span>{{ reservation.experience }}, {{ reservation.party }} {% if reservation.party == 1 %}persona{% else %}personas{% endif %}</span> <span class="estado" data-estado="{{ reservation.status }}">{% if reservation.has_expired() %}Se venció{% else %}{{ reservation.status|estado }}{% endif %}</span></a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+  <div class="cuenta__formularios">
+    <form data-formulario="/api/cuenta/datos">
+      <h2>Tus datos</h2>
+      <p>Correo: {{ user.email }}</p>
+      <label>Nombre <input name="name" autocomplete="name" required maxlength="80" value="{{ user.name }}"><span class="paso__error" data-error="name"></span></label>
+      <label>Teléfono <input name="phone" type="tel" autocomplete="tel" maxlength="30" value="{{ user.phone }}"><span class="paso__error" data-error="phone"></span></label>
+      <button class="boton">Guardar datos</button>
+      <p role="status" data-mensaje></p>
+    </form>
+    <form data-formulario="/api/cuenta/clave">
+      <h2>Cambiar la clave</h2>
+      <input type="hidden" autocomplete="username" value="{{ user.email }}">
+      <label>Clave actual <input name="current" type="password" autocomplete="current-password" required><span class="paso__error" data-error="current"></span></label>
+      <label>Clave nueva <input name="next" type="password" autocomplete="new-password" minlength="10" required><span class="paso__error" data-error="next"></span></label>
+      <button class="boton">Cambiar la clave</button>
+      <p role="status" data-mensaje></p>
+    </form>
+    <form data-formulario="/api/cuenta/borrar">
+      <h2>Borrar la cuenta</h2>
+      <p>Se borran tus datos y tus reservas pasadas quedan sin nombre. No se puede deshacer.</p>
+      <label>Tu clave <input name="password" type="password" autocomplete="current-password" required><span class="paso__error" data-error="password"></span></label>
+      <button class="boton boton--grave">Borrar mi cuenta</button>
+      <p role="status" data-mensaje></p>
+    </form>
+  </div>
+  {% else %}
+  <header class="hoja__cabeza">
+    <h1 data-golpe>Tu cuenta</h1>
+    <p>{% if for_team %}Entra con el correo y la clave del equipo para abrir el panel.{% else %}Guarda tus datos una vez y mira todas tus reservas en un solo lugar.{% endif %}</p>
+  </header>
+  <div class="cuenta__formularios">
+    <form data-formulario="/api/cuenta/entrar">
+      <h2>Entrar</h2>
+      <label>Correo <input name="email" type="email" autocomplete="username" required><span class="paso__error" data-error="email"></span></label>
+      <label>Clave <input name="password" type="password" autocomplete="current-password" required><span class="paso__error" data-error="password"></span></label>
+      <button class="boton">Entrar</button>
+      <p role="status" data-mensaje></p>
+    </form>
+    {% if !for_team %}
+    <form data-formulario="/api/cuenta/registro">
+      <h2>Crear cuenta</h2>
+      <label>Nombre <input name="name" autocomplete="name" required maxlength="80"><span class="paso__error" data-error="name"></span></label>
+      <label>Correo <input name="email" type="email" autocomplete="email" required maxlength="120"><span class="paso__error" data-error="email"></span></label>
+      <label>Teléfono, si quieres <input name="phone" type="tel" autocomplete="tel" maxlength="30"><span class="paso__error" data-error="phone"></span></label>
+      <label>Clave, de 10 letras o números en adelante <input name="password" type="password" autocomplete="new-password" minlength="10" required><span class="paso__error" data-error="password"></span></label>
+      <label class="acepto"><input type="checkbox" name="accept" required> <span>Acepto que guarden mis datos, como dice la <a href="/privacidad">página de privacidad</a>.</span></label>
+      <span class="paso__error" data-error="accept"></span>
+      <button class="boton">Crear cuenta</button>
+      <p role="status" data-mensaje></p>
+    </form>
+    {% endif %}
+  </div>
+  {% endif %}
+</article>
+{% endblock %}

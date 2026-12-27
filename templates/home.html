@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+
+{% block preload %}<link rel="preload" as="image" href="/static/fondos/portada-1920.webp" imagesrcset="/static/fondos/portada-960.webp 960w, /static/fondos/portada-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">{% endblock %}
+
+{% block loader %}
+<div class="carga" data-carga>
+  <div class="carga__pila" aria-hidden="true">
+    {% for capa in ["pan", "pepinillo", "cebolla", "tocino", "queso", "carne", "tomate", "lechuga", "base"] %}<img src="/static/capas/{{ capa }}-chica.webp" alt="" data-capa="{{ capa }}">{% endfor %}
+  </div>
+  <p class="carga__cuenta" role="status"><span data-carga-numero>0</span> de 9 capas</p>
+</div>
+{% endblock %}
+
+{% block world %}
+<canvas class="mundo" data-mundo aria-hidden="true"></canvas>
+<nav class="pila" aria-label="Capítulos" data-pila>
+  {% for (capa, id, name) in [("pan", "casa", "La casa"), ("pepinillo", "experiencias", "Experiencias"), ("cebolla", "opiniones", "Opiniones"), ("tocino", "carta", "Carta"), ("queso", "temporada", "Temporada"), ("carne", "hamburguesas", "Hamburguesas"), ("tomate", "galeria", "Galería"), ("lechuga", "ubicacion", "Dónde estamos"), ("base", "reservas", "Reservar")] %}
+  <a href="#{{ id }}" data-capa="{{ capa }}"><img src="/static/capas/{{ capa }}-chica.webp" alt="" loading="lazy"><span>{{ name }}</span></a>
+  {% endfor %}
+</nav>
+{% endblock %}
+
+{% block content %}
+<section class="portada" id="portada" data-capitulo="portada">
+  <div class="fondo" data-fondo="portada" aria-hidden="true">
+    <img src="/static/fondos/portada-1920.webp" srcset="/static/fondos/portada-960.webp 960w, /static/fondos/portada-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high">
+    <video muted loop playsinline preload="none" data-video="/static/video/portada" data-video-vertical="/static/video/portada-vertical"></video>
+  </div>
+  <div class="portada__texto">
+    <h1><span class="portada__nombre"><span data-golpe>Nueve</span> <span data-golpe>Capas</span></span> <span class="portada__que">Hamburguesas a la brasa en Managua</span></h1>
+    <p>Pan horneado hoy, carne madurada y siete cosas más. Todas se hacen aquí.</p>
+    <p class="acciones"><a class="boton" href="#reservas" data-iman>Reservar mesa</a> <a class="enlace" href="#hamburguesas">Ver las hamburguesas</a></p>
+    <div class="portada__pie"><p>{{ shell.today }}</p> <button class="pausa" type="button" data-pausa aria-pressed="false">Pausar el movimiento</button></div>
+  </div>
+</section>
+
+<section class="anatomia" id="anatomia" data-capitulo="anatomia" aria-labelledby="anatomia-titulo">
+  <div class="anatomia__fija">
+    <h2 id="anatomia-titulo">Ábrela y&nbsp;cuenta</h2>
+    <svg class="hero manos" role="img" aria-label="Las capas de una hamburguesa separadas en vertical entre dos manos que salen de la oscuridad" viewBox="0 0 1600 2124" xmlns="http://www.w3.org/2000/svg">
+      <image href="/static/capas/mano-abajo.webp" x="0" y="984" width="1600" height="1140"/>
+      <image href="/static/capas/mano-arriba.webp" x="612" y="0" width="987" height="608"/>
+      <image data-capa="tocino" href="/static/capas/tocino-media.webp" x="586" y="820" width="464" height="152"/>
+      <image data-capa="cebolla" href="/static/capas/cebolla-media.webp" x="546" y="715" width="512" height="85"/>
+      <image data-capa="pan" href="/static/capas/pan-media.webp" x="637" y="405" width="386" height="173"/>
+      <image data-capa="lechuga" href="/static/capas/lechuga-media.webp" x="573" y="1428" width="495" height="256"/>
+      <image data-capa="base" href="/static/capas/base-media.webp" x="581" y="1660" width="432" height="132"/>
+      <image data-capa="tomate" href="/static/capas/tomate-media.webp" x="531" y="1274" width="478" height="157"/>
+      <image data-capa="carne" href="/static/capas/carne-media.webp" x="594" y="1145" width="419" height="138"/>
+      <image data-capa="queso" href="/static/capas/queso-media.webp" x="557" y="941" width="515" height="239"/>
+      <image data-capa="pepinillo" href="/static/capas/pepinillo-media.webp" x="547" y="640" width="479" height="57"/>
+      <image href="/static/capas/sombra.webp" x="500" y="1820" width="629" height="272" opacity=".65"/>
+    </svg>
+    <ol class="anatomia__capas">
+      {% for (capa, id, name, detail) in [("pan", "casa", "Pan", "Brioche, horneado hoy"), ("pepinillo", "experiencias", "Pepinillo", "Cinco días en salmuera"), ("cebolla", "opiniones", "Cebolla", "Blanca, en aros finos"), ("tocino", "carta", "Tocino", "Curado y ahumado aquí"), ("queso", "temporada", "Queso", "Cheddar de doce meses"), ("carne", "hamburguesas", "Carne", "Res madurada, a la brasa"), ("tomate", "galeria", "Tomate", "De Jinotega, bien maduro"), ("lechuga", "ubicacion", "Lechuga", "Cortada esta mañana"), ("base", "reservas", "Pan de abajo", "Tostado en mantequilla")] %}
+      <li data-capa="{{ capa }}"><a href="#{{ id }}"><strong>{{ name }}</strong> <span>{{ detail }}</span></a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="capitulo casa" id="casa" data-capitulo="casa" data-capa="pan" aria-labelledby="casa-titulo">
+  {% call m::fondo("casa", true) %}
+  <p class="capitulo__capa" aria-hidden="true" data-golpe>Pan</p>
+  <div class="casa__relato">
+    <h2 id="casa-titulo">A las cuatro y media ya hay masa</h2>
+    <p>Nueve Capas empezó con un horno y una duda: por qué, cuando se habla de hamburguesas, casi nadie habla del pan. El nuestro sale dos veces al día. Cuando se acaba, se acaba la noche.</p>
+  </div>
+  <ol class="casa__horas">
+    <li><time datetime="04:30">4:30</time><p>Harina, leche y mantequilla. La masa descansa mientras Managua duerme.</p></li>
+    <li><time datetime="09:00">9:00</time><p>Se enciende la leña. Le toma tres horas volverse brasa.</p></li>
+    <li><time datetime="11:30">11:30</time><p>Sale la primera bandeja. La cocina se come el primer pan.</p></li>
+    <li><time datetime="12:00">12:00</time><p>Se abre la puerta y cae la primera carne al hierro.</p></li>
+  </ol>
+</section>
+
+<section class="capitulo experiencias" id="experiencias" data-capitulo="experiencias" data-capa="pepinillo" aria-labelledby="experiencias-titulo">
+  {% call m::fondo("experiencias", false) %}
+  <div class="experiencias__fija">
+    <div class="experiencias__carril" data-carril>
+      <header class="experiencias__inicio">
+        <p class="capitulo__capa" aria-hidden="true" data-golpe>Pepinillo</p>
+        <h2 id="experiencias-titulo">{{ experiences.len() }} maneras de sentarse a comer</h2>
+        <p>Desde una mesa sencilla hasta un menú que sirve cada capa por separado.</p>
+      </header>
+      {% for experience in experiences %}
+      <article class="experiencia">
+        <div class="experiencia__foto" data-rebanar>{% call m::foto(experience.image, "", "(min-width: 60rem) 45vw, 90vw", true) %}</div>
+        <div class="experiencia__texto">
+          <h3>{{ experience.name }}</h3>
+          <p class="experiencia__frase">{{ experience.summary }}</p>
+          <p>{{ experience.description }}</p>
+          <dl>
+            <div><dt>Precio</dt><dd>{% if experience.price_cents == 0 %}Solo lo que pidas{% else %}{{ experience.price_cents|usd }} por persona{% endif %}</dd></div>
+            <div><dt>Duración</dt><dd>{{ experience.minutes }} minutos</dd></div>
+            <div><dt>Días</dt><dd>{{ experience.weekdays|dias }}</dd></div>
+            <div><dt>Personas</dt><dd>{{ experience.min_party }} a {{ experience.max_party }}</dd></div>
+          </dl>
+          <a class="boton" href="#reservas" data-elegir-experiencia="{{ experience.slug }}" data-iman>Reservar esta</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="capitulo opiniones" id="opiniones" data-capitulo="opiniones" data-capa="cebolla" aria-labelledby="opiniones-titulo">
+  {% call m::fondo("opiniones", true) %}
+  <div class="fija">
+  <p class="capitulo__capa" aria-hidden="true" data-golpe>Cebolla</p>
+  <h2 id="opiniones-titulo">Lo que se dice al salir</h2>
+  <div class="opiniones__aros" data-aros>
+    {% for review in reviews %}
+    <blockquote class="opinion">
+      <p>{{ review.body }}</p>
+      <footer><cite>{{ review.name }}</cite>, {{ review.rating }} de 5{% if review.sample %} <span class="opinion__muestra">opinión de muestra</span>{% endif %}</footer>
+    </blockquote>
+    {% endfor %}
+  </div>
+  <p class="opiniones__como">{% if let Some((average, count)) = rating %}Nota media: {{ "{:.1}"|format(average) }} de 5, con {{ count }} opiniones de clientes.{% else %}Aquí solo escribe quien ya vino, desde el enlace de su reserva. Las de muestra desaparecen con las tres primeras de verdad.{% endif %}</p>
+</div>
+</section>
+
+<section class="capitulo carta" id="carta" data-capitulo="carta" data-capa="tocino" aria-labelledby="carta-titulo">
+  {% call m::fondo("carta", true) %}
+  <p class="capitulo__capa" aria-hidden="true" data-golpe>Tocino</p>
+  <div class="carta__cabeza">
+    <h2 id="carta-titulo">Todo lo que no es hamburguesa</h2>
+    <p>Lo que se pide para abrir, para acompañar y para quedarse un rato más.</p>
+    <a class="enlace" href="/carta">Carta completa con precios de hoy</a>
+  </div>
+  <div class="carta__listas" data-lonjas>
+    {% for section in sections %}
+    <section aria-label="{{ section.title }}">
+      <h3>{{ section.title }}</h3>
+      <ul>
+        {% for dish in section.dishes %}
+        <li class="lonja"{% if !dish.image.is_empty() %} data-foto="/static/img/{{ dish.image }}-800.webp"{% endif %}>
+          <span class="lonja__nombre">{{ dish.name }}</span>
+          <span class="lonja__detalle">{{ dish.description }}</span>
+          <span class="lonja__precio">{{ dish.price_cents|usd }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="capitulo temporada" id="temporada" data-capitulo="temporada" data-capa="queso" aria-labelledby="temporada-titulo">
+  {% call m::fondo("temporada", true) %}
+  <div class="fija">
+  <p class="capitulo__capa" aria-hidden="true" data-golpe>Queso</p>
+  <div class="temporada__texto">
+    <h2 id="temporada-titulo">{% if let Some(season) = season %}{{ season.name }}{% else %}Precio de siempre{% endif %}</h2>
+    <p>{% if let Some(season) = season %}{{ season.note }}{% else %}Hoy no hay temporada: todo cuesta lo que dice la carta.{% endif %}</p>
+    <ul class="temporada__fechas">
+      {% for season in seasons %}
+      <li><strong>{% if season.percent < 0 %}{{ season.percent.abs() }} % menos{% else %}{{ season.percent }} % más{% endif %}</strong> {{ season.name }}, del {{ season.starts_on|dia }} al {{ season.ends_on|dia }}, {{ season.weekdays|dias }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% for offer in offers %}
+  <button class="cupon" type="button" data-cupon="{{ offer.code }}" data-iman>
+    <span class="cupon__codigo">{{ offer.code }}</span>
+    <span>{{ offer.description }}</span>
+    <span class="cupon__uso" data-cupon-texto>Usar en mi reserva</span>
+  </button>
+  {% endfor %}
+</div>
+</section>
+
+<section class="capitulo hamburguesas" id="hamburguesas" data-capitulo="hamburguesas" data-capa="carne" aria-labelledby="hamburguesas-titulo">
+  {% call m::fondo("hamburguesas", false) %}
+  <div class="vuelta" data-vuelta>
+    <p class="capitulo__capa" aria-hidden="true" data-golpe>Carne</p>
+    <canvas class="vuelta__cuadros" data-cuadros="/static/vuelta/" data-total="72" width="1280" height="720" role="img" aria-label="Una hamburguesa con queso gira despacio sobre fondo oscuro"></canvas>
+    <div class="vuelta__texto">
+      <h2 id="hamburguesas-titulo">{{ plates.len() }} hamburguesas, un número fijo al día</h2>
+      <p>De cada una hacemos las que alcanzan a salir bien. Cuando se acaban, hay que volver mañana o apartar la tuya al reservar.</p>
+      <p class="pista" data-pista>Arrástrala para girarla</p>
+    </div>
+  </div>
+  <div class="mostrador" data-mostrador>
+    <div class="mostrador__platos">
+      {% for plate in plates %}
+      <article class="plato" id="h-{{ plate.burger.slug }}" data-plato="{{ plate.burger.slug }}" data-imagen="{{ plate.burger.image }}">
+        <div class="plato__foto">{% call m::foto(plate.burger.image, plate.burger.name, "(min-width: 60rem) 50vw, 100vw", true) %}</div>
+        <div class="plato__texto">
+          <h3><a href="/hamburguesas/{{ plate.burger.slug }}">{{ plate.burger.name }}</a></h3>
+          <p>{{ plate.burger.tagline }}</p>
+          <p class="plato__venta"><span class="precio" data-precio>{{ plate.today.price_cents|usd }}</span> <span class="quedan" data-quedan{% if plate.today.left == 0 %} data-agotada{% endif %}>{% if plate.today.left == 0 %}Agotada por hoy{% else %}Hoy quedan {{ plate.today.left }}{% endif %}</span></p>
+          <a class="boton" href="#reservas" data-apartar="{{ plate.burger.slug }}" data-iman>Apartar una</a>
+        </div>
+      </article>
+      {% endfor %}
+      <div class="mostrador__control">
+        <button type="button" data-anterior>Anterior</button>
+        <p aria-live="polite" data-mostrador-estado></p>
+        <button type="button" data-siguiente>Siguiente</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="capitulo galeria" id="galeria" data-capitulo="galeria" data-capa="tomate" aria-labelledby="galeria-titulo">
+  {% call m::fondo("galeria", true) %}
+  <div class="fija">
+  <p class="capitulo__capa" aria-hidden="true" data-golpe>Tomate</p>
+  <h2 id="galeria-titulo">Acércate, no quema</h2>
+  <div class="muro" data-muro tabindex="0" role="group" aria-label="Galería de fotos y videos. Muévela con las flechas.">
+    <ul class="muro__pared" data-muro-pared>
+      {% for item in gallery %}
+      <li data-ancho="{{ item.width }}" data-alto="{{ item.height }}">
+        <button type="button" data-abrir="{% if item.uploaded %}/subidas/{{ item.file }}{% else if item.kind == "video" %}/static/video/{{ item.file }}{% else %}/static/img/{{ item.file }}-1600.webp{% endif %}" data-tipo="{{ item.kind }}" aria-label="{{ item.alt }}">
+          {% if item.kind == "video" %}
+          <video muted loop playsinline preload="none"{% if item.uploaded %} data-archivo="/subidas/{{ item.file }}"{% else %} poster="/static/video/{{ item.poster }}.webp" data-video="/static/video/{{ item.file }}"{% endif %}></video>
+          {% else if item.uploaded %}
+          <img src="/subidas/{{ item.file }}" alt="" loading="lazy" decoding="async">
+          {% else %}
+          {% call m::foto(item.file, "", "(min-width: 60rem) 30vw, 70vw", true) %}
+          {% endif %}
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <p class="pista">Arrastra el muro y toca una foto para verla entera</p>
+</div>
+  <dialog class="visor" data-visor aria-label="Foto ampliada">
+    <form method="dialog"><button>Cerrar</button></form>
+    <figure><div data-visor-marco></div><figcaption data-visor-texto></figcaption></figure>
+  </dialog>
+</section>
+
+<section class="capitulo ubicacion" id="ubicacion" data-capitulo="ubicacion" data-capa="lechuga" aria-labelledby="ubicacion-titulo">
+  {% call m::fondo("ubicacion", false) %}
+  <p class="capitulo__capa" aria-hidden="true" data-golpe>Lechuga</p>
+  <div class="ubicacion__texto">
+    <h2 id="ubicacion-titulo">De la huerta a la mesa, por la Carretera a Masaya</h2>
+    <address>{{ address }}</address>
+    <dl>
+      <div><dt>Martes a jueves</dt><dd>12:00 a 22:00</dd></div>
+      <div><dt>Viernes y sábado</dt><dd>12:00 a 24:00</dd></div>
+      <div><dt>Domingo</dt><dd>12:00 a 21:00</dd></div>
+      <div><dt>Lunes</dt><dd>Descansa la brasa</dd></div>
+    </dl>
+    <p>{{ shell.today }}. Hay parqueo propio, rampa en la entrada y mesas a la altura de una silla de ruedas en el salón y la terraza.</p>
+    <a class="enlace" href="https://www.openstreetmap.org/directions?to=12.1195%2C-86.2606" rel="noopener" target="_blank">Cómo llegar (abre el mapa)</a>
+  </div>
+  <div class="mapa" data-mapa data-lat="12.1195" data-lng="-86.2606" role="application" aria-label="Mapa de la zona del restaurante"></div>
+</section>
+
+<section class="capitulo reservas" id="reservas" data-capitulo="reservas" data-capa="base" aria-labelledby="reservas-titulo">
+  {% call m::fondo("reservas", true) %}
+  <div class="armado">
+  <div class="fija">
+  <p class="capitulo__capa" aria-hidden="true" data-golpe>Tu mesa</p>
+  <h2 id="reservas-titulo">Ya está completa. Faltas tú.</h2>
+</div>
+  </div>
+  <div data-llegada>{% include "partials/reserva.html" %}</div>
+</section>
+
+<section class="preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+  <h2 id="preguntas-titulo">Antes de venir</h2>
+  <div>
+    {% for (question, answer) in faq %}
+    <details name="preguntas"><summary>{{ question }}</summary><p>{{ answer }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

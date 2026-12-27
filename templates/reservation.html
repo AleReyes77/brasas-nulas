@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="hoja mesa">
+  <header class="hoja__cabeza">
+    <h1 data-golpe>{% if reservation.status == "cancelada" %}Mesa cancelada{% else if reservation.has_expired() %}Se acabó el tiempo{% else if just_paid || reservation.status == "pendiente" %}Casi lista{% else if can_review || reviewed %}Gracias por venir{% else %}Tu mesa está lista{% endif %}</h1>
+    <p>
+      {% if reservation.status == "cancelada" %}{% if reservation.payment == "reembolsado" %}Devolvimos el pago completo. El banco puede tardar unos días en mostrarlo.{% else if reservation.payment == "reembolso" %}La casa está revisando la devolución de tu pago.{% else %}Cuando quieras volver, aquí estaremos.{% endif %}
+      {% else if reservation.has_expired() %}El pago no se completó y la mesa se soltó. Puedes reservar otra vez.
+      {% else if just_paid %}Recibimos tu pago y lo estamos confirmando. Esta página se actualiza sola.
+      {% else if reservation.status == "pendiente" %}Falta completar el pago. Guardamos tu mesa durante media hora.
+      {% else %}Guarda esta página: con ella puedes ver tu reserva o cancelarla.{% endif %}
+    </p>
+  </header>
+  <div class="comanda comanda--mesa"{% if just_paid %} data-esperar-pago{% endif %}>
+    <p class="comanda__codigo">Código <strong>{{ reservation.code }}</strong></p>
+    <dl>
+      <div><dt>Cuándo</dt><dd>{{ reservation.date|fecha }}, {{ reservation.start|hora }}</dd></div>
+      <div><dt>Experiencia</dt><dd>{{ reservation.experience }}</dd></div>
+      <div><dt>Lugar</dt><dd>{{ reservation.zone }}</dd></div>
+      <div><dt>Personas</dt><dd>{{ reservation.party }}</dd></div>
+      <div><dt>A nombre de</dt><dd>{{ reservation.name }}</dd></div>
+      <div><dt>Estado</dt><dd>{{ reservation.status|estado }}, {{ reservation.payment|estado|lower }}</dd></div>
+    </dl>
+    {% if experience_cents > 0 || !items.is_empty() %}<ul class="comanda__lineas">{% if experience_cents > 0 %}<li><span>{{ reservation.party }} × {{ reservation.experience }}</span> <span>{{ experience_cents|usd }}</span></li>{% endif %}{% for item in items %}<li><span>{{ item.quantity }} × {{ item.name }}</span> <span>{{ (item.quantity * item.unit_cents)|usd }}</span></li>{% endfor %}</ul>{% endif %}
+    {% if reservation.discount_cents > 0 %}<p class="comanda__linea"><span>Cupón {{ reservation.coupon }}</span> <span>−{{ reservation.discount_cents|usd }}</span></p>{% endif %}
+    <p class="comanda__total"><span>Total</span> <strong>{{ reservation.total_cents|usd }}</strong></p>
+  </div>
+  <div class="mesa__acciones">
+    {% if reservation.status == "confirmada" && !can_review %}
+    <p class="acciones"><a class="boton" href="/reserva/{{ reservation.code }}/calendario.ics">Guardar en mi calendario</a></p>
+    <p>{{ address }}</p>
+    {% endif %}
+    {% if reservation.can_be_cancelled() && !can_review %}
+    <details class="cancelar"><summary>Cancelar la reserva</summary>
+      <p>{% if is_free_to_cancel %}Todavía es gratis.{% if reservation.payment == "pagado" %} Te devolvemos el pago completo.{% endif %}{% else %}Faltan menos de {{ cancel_hours }} horas.{% if reservation.payment == "pagado" %} El pago ya no se devuelve.{% endif %}{% endif %}</p>
+      <form method="post" action="/reserva/{{ reservation.code }}/cancelar"><button class="boton boton--grave">Cancelar la reserva</button></form>
+    </details>
+    {% endif %}
+    {% if reservation.status == "cancelada" || reservation.has_expired() %}<p class="acciones"><a class="boton" href="/#reservas">Reservar otra mesa</a></p>{% endif %}
+    {% if reviewed %}<p role="status">Recibimos tu opinión. La casa la lee antes de publicarla.</p>{% endif %}
+    {% if can_review %}
+    <form class="opinar" method="post" action="/reserva/{{ reservation.code }}/opinion">
+      <h2>¿Cómo estuvo?</h2>
+      <fieldset><legend>Tu nota</legend>{% for note in 1..=5 %}<label><input type="radio" name="rating" value="{{ note }}" required> {{ note }}</label>{% endfor %}</fieldset>
+      <label>Cuéntalo <textarea name="body" rows="4" minlength="10" maxlength="600" required></textarea></label>
+      <button class="boton">Enviar opinión</button>
+    </form>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,7 @@
+@import "leaflet/dist/leaflet.css";
+@import "./base.css";
+@import "./marco.css";
+@import "./capitulos.css";
+@import "./reserva.css";
+@import "./hojas.css";
+@import "./panel.css";
