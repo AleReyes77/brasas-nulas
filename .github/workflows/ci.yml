@@ -65,9 +65,15 @@ jobs:
           if docker run --rm -e BASE_URL=https://nuevecapas.example nueve-capas; then
             echo "arrancó sin ADMIN_PASSWORD"; exit 1
           fi
+      - name: Prepara una configuración como la de un servidor
+        run: |
+          {
+            echo "ADMIN_PASSWORD=$(openssl rand -hex 16)"
+            echo "BASE_URL=https://nuevecapas.example"
+            echo "HTTP_PORT=8080"
+          } >> .env
       - name: Levanta el sitio completo
         run: |
-          export ADMIN_PASSWORD="$(openssl rand -hex 16)" BASE_URL=https://nuevecapas.example HTTP_PORT=8080
           docker compose up -d --build
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8080/health/ready; then break; fi

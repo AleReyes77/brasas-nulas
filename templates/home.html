@@ -53,7 +53,7 @@
       <image href="/static/capas/sombra.webp" x="500" y="1820" width="629" height="272" opacity=".65"/>
     </svg>
     <ol class="anatomia__capas">
-      {% for (capa, id, name, detail) in [("pan", "casa", "Pan", "Brioche, horneado hoy"), ("pepinillo", "experiencias", "Pepinillo", "Cinco días en salmuera"), ("cebolla", "opiniones", "Cebolla", "Blanca, en aros finos"), ("tocino", "carta", "Tocino", "Curado y ahumado aquí"), ("queso", "temporada", "Queso", "Cheddar de doce meses"), ("carne", "hamburguesas", "Carne", "Res madurada, a la brasa"), ("tomate", "galeria", "Tomate", "De Jinotega, bien maduro"), ("lechuga", "ubicacion", "Lechuga", "Cortada esta mañana"), ("base", "reservas", "Pan de abajo", "Tostado en mantequilla")] %}
+      {% for (capa, id, name, detail) in [("pan", "casa", "Pan", "Brioche, horneado hoy"), ("pepinillo", "experiencias", "Pepinillo", "Cinco días en salmuera"), ("cebolla", "opiniones", "Cebolla", "Morada, en aros finos"), ("tocino", "carta", "Tocino", "Curado y ahumado aquí"), ("queso", "temporada", "Queso", "Cheddar de doce meses"), ("carne", "hamburguesas", "Carne", "Res madurada, a la brasa"), ("tomate", "galeria", "Tomate", "De Jinotega, bien maduro"), ("lechuga", "ubicacion", "Lechuga", "Cortada esta mañana"), ("base", "reservas", "Pan de abajo", "Tostado en mantequilla")] %}
       <li data-capa="{{ capa }}"><a href="#{{ id }}"><strong>{{ name }}</strong> <span>{{ detail }}</span></a></li>
       {% endfor %}
     </ol>
