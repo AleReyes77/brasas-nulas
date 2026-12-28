@@ -12,7 +12,7 @@ export function ubicacion() {
     map.attributionControl.setPrefix(false);
     tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
     const bun = icon({ iconUrl: "/static/capas/pan-chica.webp", iconSize: [112, 50], className: "mapa__pan" });
-    marker(house, { icon: bun, alt: "Nueve Capas", title: "Nueve Capas", keyboard: false }).addTo(map);
+    marker(house, { icon: bun, alt: "Brasa Nula", title: "Brasa Nula", keyboard: false }).addTo(map);
     // En el teléfono, el mapa no atrapa el dedo hasta que se toca.
     if (tactil) box.addEventListener("click", () => map.dragging.enable(), { once: true });
     if (quieto) return;

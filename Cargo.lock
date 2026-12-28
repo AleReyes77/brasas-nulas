@@ -286,6 +286,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "brasa-nula"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "argon2",
+ "askama",
+ "axum",
+ "dotenvy",
+ "futures-util",
+ "governor",
+ "hex",
+ "hmac",
+ "http-body-util",
+ "jiff",
+ "lettre",
+ "rand 0.9.5",
+ "redis",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "subtle",
+ "thiserror",
+ "tokio",
+ "tokio-stream",
+ "tower",
+ "tower-http",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "brotli"
 version = "9.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1400,39 +1433,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "nueve-capas"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "argon2",
- "askama",
- "axum",
- "dotenvy",
- "futures-util",
- "governor",
- "hex",
- "hmac",
- "http-body-util",
- "jiff",
- "lettre",
- "rand 0.9.5",
- "redis",
- "reqwest",
- "serde",
- "serde_json",
- "sha2",
- "sqlx",
- "subtle",
- "thiserror",
- "tokio",
- "tokio-stream",
- "tower",
- "tower-http",
- "tracing",
- "tracing-subscriber",
 ]
 
 [[package]]

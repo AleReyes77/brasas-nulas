@@ -19,13 +19,13 @@ COPY migrations migrations
 RUN touch src/main.rs src/lib.rs && cargo build --release --locked
 
 FROM debian:bookworm-slim
-RUN useradd --system --create-home --home-dir /app nuevecapas && mkdir /app/data && chown nuevecapas /app/data
+RUN useradd --system --create-home --home-dir /app brasanula && mkdir /app/data && chown brasanula /app/data
 WORKDIR /app
-COPY --from=server /app/target/release/nueve-capas /usr/local/bin/nueve-capas
+COPY --from=server /app/target/release/brasa-nula /usr/local/bin/brasa-nula
 COPY --from=web /app/dist dist
 COPY static static
-USER nuevecapas
-ENV APP_ENV=production PORT=8080 DATABASE_URL=sqlite:///app/data/nueve-capas.db
+USER brasanula
+ENV APP_ENV=production PORT=8080 DATABASE_URL=sqlite:///app/data/brasa-nula.db
 VOLUME /app/data
 EXPOSE 8080
-CMD ["nueve-capas"]
+CMD ["brasa-nula"]

@@ -1,6 +1,6 @@
 # Créditos
 
-Nueve Capas es un restaurante inventado. Las personas, los lugares y los platos de las fotos y videos no tienen relación con él.
+Brasa Nula es un restaurante inventado. Las personas, los lugares y los platos de las fotos y videos no tienen relación con él.
 
 ## Fotografías
 

@@ -9,7 +9,7 @@ use futures_util::StreamExt;
 use redis::{AsyncCommands, aio::ConnectionManager};
 use tokio::sync::broadcast;
 
-const CHANNEL: &str = "nueve:en-vivo";
+const CHANNEL: &str = "brasa:en-vivo";
 
 #[derive(Clone)]
 pub struct Live {

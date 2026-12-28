@@ -18,7 +18,7 @@ const MONTH: i64 = 30 * 24 * 60 * 60;
 
 /// Con HTTPS, el prefijo `__Host-` impide que otro subdominio la escriba.
 fn cookie_name(https: bool) -> &'static str {
-    if https { "__Host-nueve" } else { "nueve" }
+    if https { "__Host-brasa" } else { "brasa" }
 }
 
 fn cookie(https: bool, value: &str, seconds: i64) -> HeaderValue {
@@ -104,16 +104,16 @@ mod tests {
             token(&headers, false)
         };
         let good = "a".repeat(64);
-        assert_eq!(check(&format!("otra=1; nueve={good}")), Some(fingerprint(&good)));
-        assert_eq!(check("nueve=corta"), None);
-        assert_eq!(check(&format!("nueveX={good}")), None);
-        assert_eq!(check(&format!("nueve={}", "z".repeat(64))), None);
+        assert_eq!(check(&format!("otra=1; brasa={good}")), Some(fingerprint(&good)));
+        assert_eq!(check("brasa=corta"), None);
+        assert_eq!(check(&format!("brasaX={good}")), None);
+        assert_eq!(check(&format!("brasa={}", "z".repeat(64))), None);
     }
 
     #[test]
     fn cookies_are_locked_down() {
         let text = |https| cookie(https, "x", 60).to_str().expect("texto").to_owned();
-        assert_eq!(text(true), "__Host-nueve=x; Path=/; HttpOnly; SameSite=Lax; Max-Age=60; Secure");
+        assert_eq!(text(true), "__Host-brasa=x; Path=/; HttpOnly; SameSite=Lax; Max-Age=60; Secure");
         assert!(!text(false).contains("Secure"));
     }
 }

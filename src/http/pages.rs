@@ -90,7 +90,7 @@ pub async fn home(State(state): State<AppState>, person: Option<SignedIn>) -> Pa
         &state,
         "portada",
         "/",
-        "Nueve Capas | Hamburguesas a la brasa en Managua",
+        "Brasa Nula | Hamburguesas a la brasa en Managua",
         "Hamburguesas de lujo a la brasa en Managua: pan horneado hoy, carne madurada y nueve capas hechas en casa. Mira la carta y reserva tu mesa.",
     );
     let structured = seo::home(&state.house.config.base_url, &shell, rating);
@@ -130,8 +130,8 @@ pub async fn menu(State(state): State<AppState>) -> Page {
         &state,
         "carta",
         "/carta",
-        "Carta y precios de hoy | Nueve Capas, Managua",
-        "La carta completa de Nueve Capas con precios de hoy: hamburguesas a la brasa, entradas, papas de doble fritura, postres y bebidas en Managua.",
+        "Carta y precios de hoy | Brasa Nula, Managua",
+        "La carta completa de Brasa Nula con precios de hoy: hamburguesas a la brasa, entradas, papas de doble fritura, postres y bebidas en Managua.",
     );
     let lists: Vec<_> = sections.iter().map(|section| (section.title, section.dishes.as_slice())).collect();
     let burgers: Vec<_> = plates.iter().map(|plate| (&plate.burger, plate.today.price_cents)).collect();
@@ -163,8 +163,8 @@ pub async fn burger(State(state): State<AppState>, Path(slug): Path<String>) -> 
         &state,
         "hamburguesa",
         &format!("/hamburguesas/{slug}"),
-        &format!("{name}: hamburguesa a la brasa en Managua | Nueve Capas"),
-        &format!("{tagline} {summary} Reserva y aparta la tuya en Nueve Capas, Managua."),
+        &format!("{name}: hamburguesa a la brasa en Managua | Brasa Nula"),
+        &format!("{tagline} {summary} Reserva y aparta la tuya en Brasa Nula, Managua."),
     );
     shell.image = format!("{}/static/img/{image}-1600.webp", state.house.config.base_url);
     let structured = seo::burger(&state.house.config.base_url, &shell, &plate.burger, plate.today.price_cents);
@@ -179,8 +179,8 @@ struct Privacy {
 
 pub async fn privacy(State(state): State<AppState>) -> Page {
     let description =
-        "Qué datos guarda Nueve Capas cuando reservas o abres una cuenta, para qué los usa y cómo borrarlos.";
-    let shell = Shell::new(&state, "texto", "/privacidad", "Privacidad | Nueve Capas", description);
+        "Qué datos guarda Brasa Nula cuando reservas o abres una cuenta, para qué los usa y cómo borrarlos.";
+    let shell = Shell::new(&state, "texto", "/privacidad", "Privacidad | Brasa Nula", description);
     Ok(Html(Privacy { shell }.render()?))
 }
 
@@ -213,7 +213,7 @@ pub async fn account(
         None => Vec::new(),
     };
     let shell =
-        Shell::new(&state, "cuenta", "/cuenta", "Tu cuenta | Nueve Capas", "Tus reservas y tus datos.").private();
+        Shell::new(&state, "cuenta", "/cuenta", "Tu cuenta | Brasa Nula", "Tus reservas y tus datos.").private();
     let page = Account { shell, user, reservations, for_team: back.volver == "panel" };
     Ok(Html(page.render()?).into_response())
 }
@@ -263,7 +263,7 @@ pub async fn reservation(
     let (items, can_review) =
         tokio::try_join!(state.house.store.items(reservation.id), can_review(&state, &reservation))?;
     let shell =
-        Shell::new(&state, "reserva", &format!("/reserva/{code}"), "Tu mesa | Nueve Capas", "Tu reserva.").private();
+        Shell::new(&state, "reserva", &format!("/reserva/{code}"), "Tu mesa | Brasa Nula", "Tu reserva.").private();
     let page = Booking {
         just_paid: arrival.pago == "recibido" && reservation.status == "pendiente",
         reviewed: arrival.opinion == "gracias",
@@ -285,7 +285,7 @@ pub async fn calendar_file(State(state): State<AppState>, Path(code): Path<Strin
     let file = ics::event(&reservation, ADDRESS, &state.house.config.base_url);
     let headers = [
         (header::CONTENT_TYPE, "text/calendar; charset=utf-8"),
-        (header::CONTENT_DISPOSITION, "attachment; filename=\"nueve-capas.ics\""),
+        (header::CONTENT_DISPOSITION, "attachment; filename=\"brasa-nula.ics\""),
     ];
     Ok((headers, file).into_response())
 }

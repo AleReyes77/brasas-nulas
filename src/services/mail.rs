@@ -107,9 +107,9 @@ pub fn confirmation(reservation: &Reservation, items: &[ReservedItem], base_url:
         String::new(),
         format!("Puedes cancelar sin costo hasta {FREE_CANCEL_HOURS} horas antes."),
         String::new(),
-        "Nueve Capas".to_owned(),
+        "Brasa Nula".to_owned(),
     ]);
-    (format!("Tu mesa en Nueve Capas: {when}"), lines.join("\n"))
+    (format!("Tu mesa en Brasa Nula: {when}"), lines.join("\n"))
 }
 
 pub fn cancellation(reservation: &Reservation) -> (String, String) {
@@ -119,10 +119,10 @@ pub fn cancellation(reservation: &Reservation) -> (String, String) {
         "reembolso" => "\n\nLa casa revisará la devolución de tu pago y te escribirá.",
         _ => "",
     };
-    let subject = "Cancelamos tu mesa en Nueve Capas".to_owned();
+    let subject = "Cancelamos tu mesa en Brasa Nula".to_owned();
     (
         subject,
-        format!("Tu mesa del {when} quedó cancelada.{refund}\n\nCuando quieras volver, aquí estaremos.\n\nNueve Capas"),
+        format!("Tu mesa del {when} quedó cancelada.{refund}\n\nCuando quieras volver, aquí estaremos.\n\nBrasa Nula"),
     )
 }
 
@@ -158,9 +158,9 @@ mod tests {
             hold_until: 0,
         };
         let items = [ReservedItem { name: "La Nueve".into(), quantity: 2, unit_cents: 16_50 }];
-        let (subject, body) = confirmation(&reservation, &items, "https://nueve.test");
-        assert_eq!(subject, "Tu mesa en Nueve Capas: viernes 8 de enero a las 19:30");
-        for part in ["Hola, Ana.", "2 × La Nueve", "$33, se paga en la casa", "https://nueve.test/reserva/ABCDEFGHJ"] {
+        let (subject, body) = confirmation(&reservation, &items, "https://brasa.test");
+        assert_eq!(subject, "Tu mesa en Brasa Nula: viernes 8 de enero a las 19:30");
+        for part in ["Hola, Ana.", "2 × La Nueve", "$33, se paga en la casa", "https://brasa.test/reserva/ABCDEFGHJ"] {
             assert!(body.contains(part), "falta «{part}»");
         }
     }

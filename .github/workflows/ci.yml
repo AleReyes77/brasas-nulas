@@ -59,17 +59,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - run: docker build -t nueve-capas .
+      - run: docker build -t brasa-nula .
       - name: No arranca en producción si falta la clave del panel
         run: |
-          if docker run --rm -e BASE_URL=https://nuevecapas.example nueve-capas; then
+          if docker run --rm -e BASE_URL=https://brasanula.example brasa-nula; then
             echo "arrancó sin ADMIN_PASSWORD"; exit 1
           fi
       - name: Prepara una configuración como la de un servidor
         run: |
           {
             echo "ADMIN_PASSWORD=$(openssl rand -hex 16)"
-            echo "BASE_URL=https://nuevecapas.example"
+            echo "BASE_URL=https://brasanula.example"
             echo "HTTP_PORT=8080"
           } >> .env
       - name: Levanta el sitio completo
@@ -97,7 +97,7 @@ jobs:
           revisar "/api/calendario?party=2&experience=a-la-carta" 200
           revisar /admin 303
           revisar /.env 404
-          revisar /data/nueve-capas.db 404
+          revisar /data/brasa-nula.db 404
           app=$(curl -s http://127.0.0.1:8080/ | grep -oE '/[a-z]+/main-[A-Z0-9]+\.js' | head -1)
           revisar "$app" 200
       - name: Nginx guarda las fotos y Redis guarda la carta

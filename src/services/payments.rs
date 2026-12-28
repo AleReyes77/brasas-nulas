@@ -70,7 +70,7 @@ impl Gateway {
     /// Abre una página de pago y devuelve su dirección.
     pub async fn checkout(&self, reservation: &Reservation, base_url: &str) -> anyhow::Result<String> {
         let back = format!("{base_url}/reserva/{}", reservation.code);
-        let title = format!("{} para {} en Nueve Capas", reservation.experience, reservation.party);
+        let title = format!("{} para {} en Brasa Nula", reservation.experience, reservation.party);
         let form = [
             ("mode", "payment".to_owned()),
             ("locale", "es".to_owned()),

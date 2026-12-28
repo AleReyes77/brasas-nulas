@@ -11,7 +11,7 @@ use std::{
 use redis::{AsyncCommands, aio::ConnectionManager};
 use serde::{Serialize, de::DeserializeOwned};
 
-const PREFIX: &str = "nueve:";
+const PREFIX: &str = "brasa:";
 /// Entradas en memoria antes de hacer limpieza.
 const MAX_LOCAL: usize = 2_000;
 

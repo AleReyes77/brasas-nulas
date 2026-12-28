@@ -13,7 +13,7 @@ import { join } from "node:path";
 const OUT = "vista";
 const BASE = "http://127.0.0.1:5579";
 
-const server = spawn(join("target/debug", process.platform === "win32" ? "nueve-capas.exe" : "nueve-capas"), {
+const server = spawn(join("target/debug", process.platform === "win32" ? "brasa-nula.exe" : "brasa-nula"), {
   stdio: ["ignore", "ignore", "inherit"],
   env: { ...process.env, APP_ENV: "development", HOST: "127.0.0.1", PORT: "5579", BASE_URL: BASE, DATABASE_URL: "sqlite::memory:", REDIS_URL: "", RUST_LOG: "error" },
 });

@@ -15,9 +15,7 @@ use axum::{
     http::{Request, Response, StatusCode, header},
     routing::post,
 };
-use http_body_util::BodyExt;
-use jiff::{ToSpan, civil::Date};
-use nueve_capas::{
+use brasa_nula::{
     config::{AppEnv, Config, Contact, StripeKeys},
     domain::calendar,
     http,
@@ -30,11 +28,13 @@ use nueve_capas::{
     },
     store::Store,
 };
+use http_body_util::BodyExt;
+use jiff::{ToSpan, civil::Date};
 use serde_json::{Value, json};
 use tower::ServiceExt;
 
 const BASE: &str = "http://localhost:5570";
-const TEAM: &str = "equipo@nueve.test";
+const TEAM: &str = "equipo@brasa.test";
 const PASSWORD: &str = "clave-solo-para-pruebas";
 const SECRET: &str = "whsec_prueba";
 
@@ -64,8 +64,8 @@ fn config(stripe: Option<StripeKeys>) -> Config {
         trust_proxy: true,
         stripe,
         smtp_url: Some("smtp://nadie".into()),
-        mail_from: "casa@nueve.test".into(),
-        contact: Contact { email: "hola@nueve.test".into(), ..Contact::default() },
+        mail_from: "casa@brasa.test".into(),
+        contact: Contact { email: "hola@brasa.test".into(), ..Contact::default() },
         uploads: ROOT.join("subidas"),
         root: ROOT.clone(),
     }
