@@ -1,6 +1,6 @@
 # Créditos
 
-Brasa Nula es un restaurante inventado. Las personas, los lugares y los platos de las fotos y videos no tienen relación con él.
+Brasas Nulas es un restaurante inventado. Las personas, los lugares y los platos de las fotos y videos no tienen relación con él.
 
 ## Fotografías
 

@@ -1,7 +1,7 @@
 use std::{net::SocketAddr, sync::Arc};
 
 use anyhow::Context;
-use brasa_nula::{
+use brasas_nulas::{
     config::{AppEnv, Config},
     http,
     services::{cache::Cache, house::House, live::Live, mail::Postman, passwords, payments::Gateway},
@@ -31,7 +31,7 @@ async fn main() -> anyhow::Result<()> {
         tokio::spawn(Postman::new(url, &config.mail_from)?.deliver_forever(store.clone()));
     }
 
-    println!("\n  Brasa Nula está abierta en {}", config.base_url);
+    println!("\n  Brasas Nulas está abierta en {}", config.base_url);
     if config.admin_password_is_temporary {
         println!("  Panel: {}/admin", config.base_url);
         println!("  Correo: {}   Clave de esta sesión: {}", config.admin_email, config.admin_password);
@@ -49,7 +49,7 @@ async fn main() -> anyhow::Result<()> {
 
 /// Deja lista la cuenta del equipo con la clave configurada.
 async fn open_admin(store: &Store, config: &Config) -> anyhow::Result<()> {
-    let known = store.user_by_email(&config.admin_email).await?.filter(brasa_nula::store::User::is_admin);
+    let known = store.user_by_email(&config.admin_email).await?.filter(brasas_nulas::store::User::is_admin);
     let current = known.map(|user| user.password_hash);
     if current.is_none() || !passwords::verify(config.admin_password.clone(), current).await {
         store.set_admin(&config.admin_email, &passwords::hash(config.admin_password.clone()).await?).await?;
@@ -67,7 +67,7 @@ async fn connect_redis(config: &Config) -> anyhow::Result<(Cache, Live)> {
 
 fn init_tracing(env: AppEnv) {
     let filter =
-        EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("brasa_nula=info,tower_http=info"));
+        EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("brasas_nulas=info,tower_http=info"));
     let registry = tracing_subscriber::registry().with(filter);
     match env {
         AppEnv::Production => registry.with(tracing_subscriber::fmt::layer().json()).init(),

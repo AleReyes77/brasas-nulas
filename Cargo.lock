@@ -286,7 +286,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "brasa-nula"
+name = "brasas-nulas"
 version = "0.1.0"
 dependencies = [
  "anyhow",

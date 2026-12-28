@@ -6,15 +6,15 @@ services:
     restart: unless-stopped
     environment:
       BASE_URL: ${BASE_URL:?Falta BASE_URL, la dirección pública del sitio}
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-casa@brasanula.example}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-casa@brasasnulas.example}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Falta ADMIN_PASSWORD, de 16 caracteres o más}
       REDIS_URL: redis://redis:6379
       TRUST_PROXY: "true"
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
       SMTP_URL: ${SMTP_URL:-}
-      MAIL_FROM: ${MAIL_FROM:-Brasa Nula <reservas@brasanula.example>}
-      CONTACT_EMAIL: ${CONTACT_EMAIL:-hola@brasanula.example}
+      MAIL_FROM: ${MAIL_FROM:-Brasas Nulas <reservas@brasasnulas.example>}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-hola@brasasnulas.example}
       CONTACT_PHONE: ${CONTACT_PHONE:-}
     volumes:
       - datos:/app/data
@@ -41,7 +41,7 @@ services:
     ports:
       - "${HTTP_PORT:-80}:80"
     volumes:
-      - ./nginx/brasa-nula.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/brasas-nulas.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on: [app]
 
 volumes:

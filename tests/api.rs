@@ -15,7 +15,7 @@ use axum::{
     http::{Request, Response, StatusCode, header},
     routing::post,
 };
-use brasa_nula::{
+use brasas_nulas::{
     config::{AppEnv, Config, Contact, StripeKeys},
     domain::calendar,
     http,

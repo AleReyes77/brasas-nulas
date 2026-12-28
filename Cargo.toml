@@ -1,13 +1,13 @@
 [package]
-name = "brasa-nula"
+name = "brasas-nulas"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
-description = "Brasa Nula: hamburguesería de brasa. Axum, SQLite, Redis opcional y una escena WebGL."
+description = "Brasas Nulas: hamburguesería de brasa. Axum, SQLite, Redis opcional y una escena WebGL."
 publish = false
 
 [lib]
-name = "brasa_nula"
+name = "brasas_nulas"
 
 [dependencies]
 anyhow = "1"

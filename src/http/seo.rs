@@ -13,7 +13,7 @@ use crate::{
 /// Preguntas que se muestran en la portada y también se describen a los buscadores.
 pub const FAQ: &[(&str, &str)] = &[
     (
-        "¿Dónde queda Brasa Nula?",
+        "¿Dónde queda Brasas Nulas?",
         "En Managua, sobre la Carretera a Masaya. Hay parqueo propio y la terraza se ve desde la calle.",
     ),
     (
@@ -47,7 +47,7 @@ fn restaurant(base: &str, shell: &Shell, rating: Option<(f64, i64)>) -> Value {
     let mut restaurant = json!({
         "@type": "Restaurant",
         "@id": format!("{base}/#restaurante"),
-        "name": "Brasa Nula",
+        "name": "Brasas Nulas",
         "url": format!("{base}/"),
         "description": shell.description,
         "slogan": "Hamburguesas a la brasa, capa por capa",
@@ -86,7 +86,7 @@ pub fn home(base: &str, shell: &Shell, rating: Option<(f64, i64)>) -> Value {
         "@context": "https://schema.org",
         "@graph": [
             restaurant(base, shell, rating),
-            { "@type": "WebSite", "@id": format!("{base}/#sitio"), "name": "Brasa Nula", "url": format!("{base}/"), "inLanguage": "es-NI" },
+            { "@type": "WebSite", "@id": format!("{base}/#sitio"), "name": "Brasas Nulas", "url": format!("{base}/"), "inLanguage": "es-NI" },
             { "@type": "FAQPage", "@id": format!("{base}/#preguntas"), "mainEntity": questions },
         ],
     })
@@ -133,7 +133,7 @@ pub fn menu(base: &str, burgers: &[(&Burger, i64)], sections: &[(&str, &[Dish])]
     json!({
         "@context": "https://schema.org",
         "@graph": [
-            { "@type": "Menu", "name": "Carta de Brasa Nula", "url": format!("{base}/carta"), "inLanguage": "es-NI", "hasMenuSection": parts },
+            { "@type": "Menu", "name": "Carta de Brasas Nulas", "url": format!("{base}/carta"), "inLanguage": "es-NI", "hasMenuSection": parts },
             crumbs(base, &[("Inicio", "/"), ("Carta", "/carta")]),
         ],
     })
@@ -145,7 +145,7 @@ pub fn burger(base: &str, shell: &Shell, burger: &Burger, price_cents: i64) -> V
         "@context": "https://schema.org",
         "@graph": [
             burger_item(base, burger, price_cents),
-            { "@type": "Restaurant", "@id": format!("{base}/#restaurante"), "name": "Brasa Nula", "url": format!("{base}/"), "address": ADDRESS, "image": shell.image },
+            { "@type": "Restaurant", "@id": format!("{base}/#restaurante"), "name": "Brasas Nulas", "url": format!("{base}/"), "address": ADDRESS, "image": shell.image },
             crumbs(base, &[("Inicio", "/"), ("Carta", "/carta"), (&burger.name, &path)]),
         ],
     })
